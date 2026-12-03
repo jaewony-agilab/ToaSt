@@ -1,0 +1,281 @@
+[
+ {
+  "bench": "UniVTAC",
+  "key": "lift_bottle",
+  "name": "Lift Bottle",
+  "pairs": [
+   {
+    "seed": "1000006",
+    "case": "lift_bottle",
+    "label": "",
+    "stem": "videos/lift_bottle/lift_bottle__1000006"
+   },
+   {
+    "seed": "1000073",
+    "case": "lift_bottle",
+    "label": "",
+    "stem": "videos/lift_bottle/lift_bottle__1000073"
+   }
+  ]
+ },
+ {
+  "bench": "UniVTAC",
+  "key": "lift_can",
+  "name": "Lift Can",
+  "pairs": [
+   {
+    "seed": "1000001",
+    "case": "lift_can",
+    "label": "",
+    "stem": "videos/lift_can/lift_can__1000001"
+   },
+   {
+    "seed": "1000027",
+    "case": "lift_can",
+    "label": "",
+    "stem": "videos/lift_can/lift_can__1000027"
+   }
+  ]
+ },
+ {
+  "bench": "UniVTAC",
+  "key": "pull_out_key",
+  "name": "Pull-out Key",
+  "pairs": [
+   {
+    "seed": "1000021",
+    "case": "pull_out_key",
+    "label": "",
+    "stem": "videos/pull_out_key/pull_out_key__1000021"
+   },
+   {
+    "seed": "1000025",
+    "case": "pull_out_key",
+    "label": "",
+    "stem": "videos/pull_out_key/pull_out_key__1000025"
+   }
+  ]
+ },
+ {
+  "bench": "UniVTAC",
+  "key": "put_bottle_in_shelf",
+  "name": "Put Bottle in Shelf",
+  "pairs": [
+   {
+    "seed": "1000016",
+    "case": "put_bottle_in_shelf",
+    "label": "",
+    "stem": "videos/put_bottle_in_shelf/put_bottle_in_shelf__1000016"
+   },
+   {
+    "seed": "1000088",
+    "case": "put_bottle_in_shelf",
+    "label": "",
+    "stem": "videos/put_bottle_in_shelf/put_bottle_in_shelf__1000088"
+   }
+  ]
+ },
+ {
+  "bench": "UniVTAC",
+  "key": "insert_hole",
+  "name": "Insert Hole",
+  "pairs": [
+   {
+    "seed": "1000014",
+    "case": "insert_hole",
+    "label": "",
+    "stem": "videos/insert_hole/insert_hole__1000014"
+   },
+   {
+    "seed": "1000046",
+    "case": "insert_hole",
+    "label": "",
+    "stem": "videos/insert_hole/insert_hole__1000046"
+   }
+  ]
+ },
+ {
+  "bench": "UniVTAC",
+  "key": "insert_HDMI",
+  "name": "Insert HDMI",
+  "pairs": [
+   {
+    "seed": "1000036",
+    "case": "insert_HDMI",
+    "label": "",
+    "stem": "videos/insert_HDMI/insert_HDMI__1000036"
+   },
+   {
+    "seed": "1000062",
+    "case": "insert_HDMI",
+    "label": "",
+    "stem": "videos/insert_HDMI/insert_HDMI__1000062"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "grasp_fragile_chip",
+  "name": "Grasp Fragile Chip",
+  "pairs": [
+   {
+    "seed": "10017",
+    "case": "grasp_fragile_chip",
+    "label": "",
+    "stem": "videos/grasp_fragile_chip/grasp_fragile_chip__10017"
+   },
+   {
+    "seed": "10024",
+    "case": "grasp_fragile_chip",
+    "label": "",
+    "stem": "videos/grasp_fragile_chip/grasp_fragile_chip__10024"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "hardness_classify",
+  "name": "Hardness Classify",
+  "pairs": [
+   {
+    "seed": "10003",
+    "case": "hardness_classify_hard",
+    "label": "hard",
+    "stem": "videos/hardness_classify/hardness_classify_hard__10003"
+   },
+   {
+    "seed": "10013",
+    "case": "hardness_classify_soft",
+    "label": "soft",
+    "stem": "videos/hardness_classify/hardness_classify_soft__10013"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "roughness_classify",
+  "name": "Roughness Classify",
+  "pairs": [
+   {
+    "seed": "10049",
+    "case": "roughness_classify_rough",
+    "label": "rough",
+    "stem": "videos/roughness_classify/roughness_classify_rough__10049"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "roughness_regrasp",
+  "name": "Roughness Regrasp",
+  "pairs": [
+   {
+    "seed": "10002",
+    "case": "roughness_regrasp_left",
+    "label": "left",
+    "stem": "videos/roughness_regrasp/roughness_regrasp_left__10002"
+   },
+   {
+    "seed": "10014",
+    "case": "roughness_regrasp_left",
+    "label": "left",
+    "stem": "videos/roughness_regrasp/roughness_regrasp_left__10014"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "pull_drawer",
+  "name": "Pull Drawer",
+  "pairs": [
+   {
+    "seed": "10066",
+    "case": "pull_drawer",
+    "label": "",
+    "stem": "videos/pull_drawer/pull_drawer__10066"
+   },
+   {
+    "seed": "10091",
+    "case": "pull_drawer",
+    "label": "",
+    "stem": "videos/pull_drawer/pull_drawer__10091"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "turn_gear_pair",
+  "name": "Turn Gear Pair",
+  "pairs": [
+   {
+    "seed": "10010",
+    "case": "turn_gear_pair",
+    "label": "",
+    "stem": "videos/turn_gear_pair/turn_gear_pair__10010"
+   },
+   {
+    "seed": "10011",
+    "case": "turn_gear_pair",
+    "label": "",
+    "stem": "videos/turn_gear_pair/turn_gear_pair__10011"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "insert_USB",
+  "name": "Insert USB",
+  "pairs": [
+   {
+    "seed": "10009",
+    "case": "insert_USB",
+    "label": "",
+    "stem": "videos/insert_USB/insert_USB__10009"
+   },
+   {
+    "seed": "10018",
+    "case": "insert_USB",
+    "label": "",
+    "stem": "videos/insert_USB/insert_USB__10018"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "insert_block_v1",
+  "name": "Insert Block (v1)",
+  "pairs": [
+   {
+    "seed": "10003",
+    "case": "insert_block_v1_cube_layout_014",
+    "label": "cube, layout 014",
+    "stem": "videos/insert_block_v1/insert_block_v1_cube_layout_014__10003"
+   },
+   {
+    "seed": "10006",
+    "case": "insert_block_v1_cube_layout_014",
+    "label": "cube, layout 014",
+    "stem": "videos/insert_block_v1/insert_block_v1_cube_layout_014__10006"
+   }
+  ]
+ },
+ {
+  "bench": "OpenViTac",
+  "key": "insert_block_v2",
+  "name": "Insert Block (v2)",
+  "pairs": [
+   {
+    "seed": "10012",
+    "case": "insert_block_v2_cube_layout_014",
+    "label": "cube, layout 014",
+    "stem": "videos/insert_block_v2/insert_block_v2_cube_layout_014__10012"
+   },
+   {
+    "seed": "10010",
+    "case": "insert_block_v2_cube_layout_132",
+    "label": "cube, layout 132",
+    "stem": "videos/insert_block_v2/insert_block_v2_cube_layout_132__10010"
+   }
+  ]
+ }
+]

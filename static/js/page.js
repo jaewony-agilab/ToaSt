@@ -27,22 +27,9 @@
   };
 
   // Episodes: same agent (ours), same seed; vision only failed, vision + ToaSt succeeded.
-  var TASKS = [
-    { bench: 'UniVTAC',   key: 'lift_bottle',         name: 'Lift Bottle',         seeds: ['2010003', '2010008'] },
-    { bench: 'UniVTAC',   key: 'pull_out_key',        name: 'Pull-out Key',        seeds: ['2010002', '2010003'] },
-    { bench: 'UniVTAC',   key: 'put_bottle_in_shelf', name: 'Put Bottle in Shelf', seeds: ['2010001', '2010003'] },
-    { bench: 'UniVTAC',   key: 'insert_hole',         name: 'Insert Hole',         seeds: ['2010001', '2010002'] },
-    { bench: 'UniVTAC',   key: 'insert_HDMI',         name: 'Insert HDMI',         seeds: ['2010004', '2010009'] },
-    { bench: 'OpenViTac', key: 'grasp_fragile_chip',  name: 'Grasp Fragile Chip',  seeds: ['10057', '10061'] },
-    { bench: 'OpenViTac', key: 'hardness_classify',   name: 'Hardness Classify',   seeds: ['10003', '10013'] },
-    { bench: 'OpenViTac', key: 'roughness_classify',  name: 'Roughness Classify',  seeds: ['10013', '10049'] },
-    { bench: 'OpenViTac', key: 'roughness_regrasp',   name: 'Roughness Regrasp',   seeds: ['10002', '10007'] },
-    { bench: 'OpenViTac', key: 'pull_drawer',         name: 'Pull Drawer',         seeds: ['10066'] },
-    { bench: 'OpenViTac', key: 'turn_gear_pair',      name: 'Turn Gear Pair',      seeds: ['10011', '10030'] },
-    { bench: 'OpenViTac', key: 'insert_USB',          name: 'Insert USB',          seeds: ['10009', '10047'] },
-    { bench: 'OpenViTac', key: 'insert_block_v1',     name: 'Insert Block (v1)',   seeds: ['10003', '10008'] },
-    { bench: 'OpenViTac', key: 'insert_block_v2',     name: 'Insert Block (v2)',   seeds: ['10002', '10005'] }
-  ];
+  // The task list comes from videos/episodes.json, written by PyRUA-Tac's scripts/video/toast_site_videos.py:
+  // only pairs whose replays reproduced the originals (vision only failed, vision + ToaSt succeeded) are listed.
+  var EPISODES_URL = './videos/episodes.json';
 
   // --------------------------------------------------------------- tooltip
   var tip;
@@ -153,7 +140,7 @@
     var seedRow = root.querySelector('.seed-row .seeds');
     var vFail = root.querySelector('.video-fail'), vOk = root.querySelector('.video-success');
     var metaFail = root.querySelector('.meta-fail'), metaOk = root.querySelector('.meta-success');
-    var current = { task: TASKS[0], seed: TASKS[0].seeds[0] };
+    var TASKS = [], current = null;
 
     function setVideo(v, src) {
       if (v.getAttribute('src') === src) return;
@@ -164,33 +151,45 @@
         v.removeEventListener('loadeddata', once); playVideo(v);
       });
     }
+    function pairLabel(p) { return 'Seed ' + p.seed + (p.label ? ' · ' + p.label : ''); }
     function render() {
-      var t = current.task, s = current.seed, base = './videos/' + t.key + '/' + s;
-      setVideo(vFail, base + '_vision.mp4');
-      setVideo(vOk, base + '_toast.mp4');
-      metaFail.textContent = metaOk.textContent = t.bench + ' · ' + t.name + ' · seed ' + s;
-      picker.querySelectorAll('.pill').forEach(function (p) { p.classList.toggle('is-active', p.dataset.task === t.key); });
+      var t = current.task, p = current.pair;
+      setVideo(vFail, './' + p.stem + '_vision.mp4');
+      setVideo(vOk, './' + p.stem + '_toast.mp4');
+      metaFail.textContent = metaOk.textContent = t.bench + ' · ' + t.name + ' · ' + pairLabel(p).toLowerCase();
+      picker.querySelectorAll('.pill').forEach(function (b) { b.classList.toggle('is-active', b.dataset.task === t.key); });
       seedRow.innerHTML = '';
-      t.seeds.forEach(function (sd) {
+      t.pairs.forEach(function (q) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'pill' + (sd === s ? ' is-active' : ''); b.textContent = 'Seed ' + sd;
-        b.addEventListener('click', function () { current.seed = sd; render(); });
+        b.type = 'button'; b.className = 'pill' + (q === p ? ' is-active' : ''); b.textContent = pairLabel(q);
+        b.addEventListener('click', function () { current.pair = q; render(); });
         seedRow.appendChild(b);
       });
     }
-
-    ['UniVTAC', 'OpenViTac'].forEach(function (bench) {
-      var g = document.createElement('div'); g.className = 'task-group';
-      var lab = document.createElement('span'); lab.className = 'bench'; lab.textContent = bench; g.appendChild(lab);
-      TASKS.filter(function (t) { return t.bench === bench; }).forEach(function (t) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'pill'; b.dataset.task = t.key; b.textContent = t.name;
-        b.addEventListener('click', function () { current = { task: t, seed: t.seeds[0] }; render(); });
-        g.appendChild(b);
+    function build() {
+      ['UniVTAC', 'OpenViTac'].forEach(function (bench) {
+        var tasks = TASKS.filter(function (t) { return t.bench === bench; });
+        if (!tasks.length) return;
+        var g = document.createElement('div'); g.className = 'task-group';
+        var lab = document.createElement('span'); lab.className = 'bench'; lab.textContent = bench; g.appendChild(lab);
+        tasks.forEach(function (t) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'pill'; b.dataset.task = t.key; b.textContent = t.name;
+          b.addEventListener('click', function () { current = { task: t, pair: t.pairs[0] }; render(); });
+          g.appendChild(b);
+        });
+        picker.appendChild(g);
       });
-      picker.appendChild(g);
+      current = { task: TASKS[0], pair: TASKS[0].pairs[0] };
+      render();
+    }
+
+    fetch(EPISODES_URL).then(function (r) { return r.json(); }).then(function (data) {
+      TASKS = data.filter(function (t) { return t.pairs && t.pairs.length; });
+      if (TASKS.length) build();
+    }).catch(function () {
+      picker.textContent = 'Episode list unavailable (open the page through a web server, not as a file).';
     });
-    render();
 
     // autoplay while on screen
     [vFail, vOk].forEach(function (v) {
