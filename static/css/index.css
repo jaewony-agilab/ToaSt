@@ -1,0 +1,439 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.footer .icon-link {
+    font-size: 25px;
+    color: #000;
+}
+
+.link-block a {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+.publication-title {
+}
+
+.publication-header .hero-body {
+}
+
+.publication-title {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+    color: #555;
+    width: fit-content;
+    font-weight: bold;
+}
+
+.publication-awards {
+    color: #ff3860;
+    width: fit-content;
+    font-weight: bolder;
+}
+
+.publication-authors {
+}
+
+.publication-authors a {
+   color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+    text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-authors {
+  /*color: #4286f4;*/
+}
+
+#interpolation-image-wrapper img {
+  border-radius: 5px;
+}
+
+/* Venue */
+.publication-venue-line {
+  margin-top: 0.85rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.venue-badge {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #c0392b;
+  letter-spacing: 0.01em;
+}
+
+/* Spacing between the venue line and the link buttons */
+.publication-venue-line + .column {
+  padding-top: 0.85rem;
+  padding-bottom: 0;
+}
+
+/* TL;DR */
+.tldr {
+  margin-top: 1.25rem;
+  padding: 1rem 1.5rem;
+  border-left: 4px solid #5a9b9d;
+  background: #f4f9f9;
+  border-radius: 4px;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.tldr strong {
+  color: #2c5d7a;
+}
+
+/* Overview / Method images */
+.overview-section {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.overview-image,
+.method-image {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+}
+
+.method-image {
+  margin-top: 1.5rem;
+}
+
+.overview-image img,
+.method-image img {
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Results — task cards */
+.results-intro {
+  margin-bottom: 2.5rem;
+  color: #555;
+  font-size: 1.05rem;
+}
+
+.platform-header {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3f7d7f;
+  text-align: center;
+  letter-spacing: 0.02em;
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid #d3e3e3;
+}
+
+.task-card + .platform-header {
+  margin-top: 1rem;
+}
+
+.task-card {
+  margin-bottom: 3rem;
+}
+
+.task-header {
+  background: #5a9b9d;
+  color: white;
+  padding: 0.85rem 1.25rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: 'Google Sans', sans-serif;
+  margin-bottom: 0.65rem;
+  border-left: 5px solid #3f7d7f;
+}
+
+.task-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.task-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.task-instruction {
+  background: #e8f0f7;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.65rem;
+  border-left: 5px solid #6e9bbf;
+}
+
+.instruction-label {
+  background: #cfe0ec;
+  color: #2c5d7a;
+  padding: 0.2rem 0.75rem;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  font-family: 'Google Sans', sans-serif;
+}
+
+.instruction-text {
+  color: #2c5d7a;
+  font-weight: 700;
+}
+
+.task-variant {
+  background: #f0f5e8;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border: 1px solid #d8e3c2;
+  margin-bottom: 1rem;
+}
+
+.variant-label {
+  color: #4a6b2a;
+  font-weight: 700;
+  font-family: 'Google Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.variant-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.variant-btn {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #c3d3a8;
+  border-radius: 999px;
+  background: white;
+  color: #4a6b2a;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.variant-btn:hover {
+  background: #e3edd3;
+  border-color: #8aa860;
+}
+
+.variant-btn.is-active {
+  background: #4a6b2a;
+  border-color: #4a6b2a;
+  color: white;
+}
+
+.variant-btn:focus {
+  outline: none;
+}
+
+.variant-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(74, 107, 42, 0.28);
+}
+
+.task-videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.video-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.video-block video {
+  width: 100%;
+  border-radius: 6px;
+  background: black;
+  display: block;
+}
+
+.video-caption {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-family: 'Google Sans', sans-serif;
+  text-align: center;
+}
+
+.video-caption.fail {
+  color: #c0392b;
+}
+
+.video-caption.success {
+  color: #2e7d32;
+}
+
+@media (max-width: 768px) {
+  .task-videos {
+    grid-template-columns: 1fr;
+  }
+
+  .task-instruction,
+  .task-variant {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+/* Visitor counter */
+.hits-badge {
+  text-align: right;
+  line-height: 0;
+}
+
+/* ---- ToaSt additions ---------------------------------------------------- */
+
+/* Placeholder content still to be replaced from the paper. Delete the class once filled. */
+.todo {
+  outline: 2px dashed #e0a800;
+  outline-offset: 4px;
+  background: #fff8e1;
+}
+
+.todo-figure {
+  border: 2px dashed #e0a800;
+  background: #fff8e1;
+  color: #8a6d00;
+  border-radius: 8px;
+  padding: 4rem 1rem;
+  text-align: center;
+  font-family: 'Google Sans', sans-serif;
+}
+
+.state-table td:first-child,
+.state-table th:first-child {
+  white-space: nowrap;
+}
+
+.state-table code {
+  color: #2c5d7a;
+  background: #eef4f8;
+}
+
+.code-figure {
+  margin-top: 1.5rem;
+}
+
+.code-figure pre {
+  background: #1f2933;
+  color: #e4e7eb;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  padding: 1rem 1.25rem;
+}
+
+.code-figure pre .c { color: #8fbcbb; }
+.code-figure pre .k { color: #f7c873; }
+
+.code-figure figcaption,
+.table-caption {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.results-table {
+  margin: 0 auto 0.5rem;
+}
+
+.results-table th,
+.results-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.results-table td:first-child,
+.results-table th:first-child {
+  text-align: left !important;
+}
+
+.results-table tr.ours td {
+  background: #f4f9f9;
+  font-weight: 700;
+}
+
+.results-table .group td {
+  font-style: italic;
+  color: #3f7d7f;
+  background: #fafafa;
+}
+
+.highlight-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.highlight-numbers .stat {
+  flex: 1 1 180px;
+  max-width: 230px;
+  border: 1px solid #d3e3e3;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.highlight-numbers .stat .value {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #2c5d7a;
+  line-height: 1.1;
+}
+
+.highlight-numbers .stat .label {
+  font-size: 0.9rem;
+  color: #555;
+  margin-top: 0.35rem;
+}
+
+.video-legend {
+  font-size: 0.9rem;
+  color: #666;
+  text-align: center;
+  margin: -1.5rem 0 2.5rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
