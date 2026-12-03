@@ -103,7 +103,8 @@
         var d = RESULTS[bench][agent.key][cond.key];
         var v = metric === 'sr' ? (100 * d.s / d.n) : d.c;
         var x = gx + ci * (barW + gap), top = y(v), h = y(0) - top;
-        var bar = el('path', { class: 'bar', d: columnPath(x, top, barW, h), fill: cond.color }, svg);
+        // colour through style so the CSS variable follows the light / dark theme
+        var bar = el('path', { class: 'bar', d: columnPath(x, top, barW, h), style: 'fill:' + cond.color }, svg);
         if (metric === 'cost' && d.est) bar.setAttribute('fill-opacity', '0.55');
         // direct labels only on the ToaSt column (the series the story is about)
         if (cond.key === 'VI') {
@@ -131,7 +132,7 @@
       var gs = el('text', { class: 'bench-label', x: m.l + gi * groupW + groupW / 2, y: H - m.b + 35, 'text-anchor': 'middle' }, svg);
       gs.textContent = agent.sub;
     });
-    el('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: '#b9c7c9', 'stroke-width': 1 }, svg);
+    el('line', { class: 'baseline', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }, svg);
     container.appendChild(svg);
   }
 
@@ -219,7 +220,28 @@
     Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) obs.observe(s); });
   }
 
+  // ---------------------------------------------------------- theme toggle
+  // Dark is the default; the choice is remembered per browser (the <head> script applies it before first paint).
+  function initTheme() {
+    var btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    function label() {
+      var dark = root.getAttribute('data-theme') !== 'light';
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('title', dark ? 'Light mode' : 'Dark mode');
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('toast-theme', next); } catch (e) {}
+      label();
+    });
+    label();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initTheme();
     drawCharts();
     initEpisodes();
     initNav();

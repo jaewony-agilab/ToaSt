@@ -8,10 +8,23 @@
   <meta name="description"
         content="ToaSt (Touch as State): a tactile interpreter that turns vision-based tactile images into a compact physical state that LLM agents read as numbers and use inside code.">
   <meta name="keywords" content="ToaSt, tactile sensing, GelSight, LLM agents, code as policies, robot manipulation">
+  <script>
+    // Apply the saved theme before first paint; dark by default.
+    (function () {
+      var t = 'dark';
+      try { var s = localStorage.getItem('toast-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="stylesheet" href="./static/css/toast.css">
   <script defer src="./static/js/page.js"></script>
 </head>
 <body>
+
+<button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Light mode">
+  <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+</button>
 
 <header class="hero">
   <div class="container">
@@ -66,7 +79,7 @@
       <div class="stat-card">
         <div class="kicker">UniVTAC</div>
         <div class="value">90.7%<small>vs 79.3%</small></div>
-        <p>success of our code-as-policy agent with <span class="sc">ToaSt</span> readings, against the same agent given
+        <p>success of our code-as-policy agent with <span class="sc toast-name">ToaSt</span> readings, against the same agent given
           raw tactile images (140 episodes).</p>
         <a class="more" href="#results">The results &rarr;</a>
       </div>
@@ -79,7 +92,7 @@
       <div class="stat-card">
         <div class="kicker">Cost per success</div>
         <div class="value">4.5&times;<small>cheaper</small></div>
-        <p>$0.42 vs $1.87 per solved UniVTAC episode: our agent with <span class="sc">ToaSt</span> against TacTalent with raw
+        <p>$0.42 vs $1.87 per solved UniVTAC episode: our agent with <span class="sc toast-name">ToaSt</span> against TacTalent with raw
           tactile images.</p>
         <a class="more" href="#method">The method &rarr;</a>
       </div>
@@ -93,12 +106,12 @@
         are. That is a poor interface: what a manipulation decision needs (is the object touching, how hard, where on the
         pad, has it turned in the hand, is it slipping) is a handful of physical quantities that the consumer must dig out
         of shading patterns, and code-writing agents cannot branch on an image at all. We propose
-        <span class="sc">ToaSt</span>, which treats <em>touch as state</em>: a light tactile interpreter, a frozen encoder
+        <span class="sc toast-name">ToaSt</span>, which treats <em>touch as state</em>: a light tactile interpreter, a frozen encoder
         with small heads, maps gel images to a compact, physically grounded state. It plugs into two kinds of agents: a
         <code>touch()</code> primitive with guarded motions for code-as-policy agents, and a drop-in text replacement for
         image-based direct-action agents. On two simulated visuo-tactile benchmarks, UniVTAC and OpenViTac, replacing
-        tactile images with <span class="sc">ToaSt</span> readings raises success for both agent types, and our
-        code-as-policy agent with <span class="sc">ToaSt</span> costs several times less per success than the strongest
+        tactile images with <span class="sc toast-name">ToaSt</span> readings raises success for both agent types, and our
+        code-as-policy agent with <span class="sc toast-name">ToaSt</span> costs several times less per success than the strongest
         published tactile agent.
       </p>
     </div>
@@ -114,7 +127,7 @@
   <div class="container wide">
     <h2 class="section-title">Results</h2>
     <p class="section-sub">Success and cost of two LLM agents on two benchmarks, given no touch, raw tactile images, or
-      <span class="sc">ToaSt</span> readings. Hover any bar for its numbers.</p>
+      <span class="sc toast-name">ToaSt</span> readings. Hover any bar for its numbers.</p>
 
     <div class="figure-frame">
       <div class="frame-title">Touch as numbers: more success, less cost</div>
@@ -122,7 +135,7 @@
       <div class="legend" aria-hidden="true">
         <span><i style="background: var(--c-vision)"></i>Vision only</span>
         <span><i style="background: var(--c-raw)"></i>Vision + raw tactile images</span>
-        <span><i style="background: var(--c-toast)"></i>Vision + <span class="sc">ToaSt</span></span>
+        <span><i style="background: var(--c-toast)"></i>Vision + <span class="sc toast-name">ToaSt</span></span>
       </div>
 
       <div class="fig-grid">
@@ -153,7 +166,7 @@
         <div class="table-scroll">
           <table class="data-table">
             <thead>
-              <tr><th>Benchmark / agent</th><th>Vision only</th><th>+ raw tactile images</th><th>+ <span class="sc">ToaSt</span></th><th>Cost / success (<span class="sc">ToaSt</span>)</th></tr>
+              <tr><th>Benchmark / agent</th><th>Vision only</th><th>+ raw tactile images</th><th>+ <span class="sc toast-name">ToaSt</span></th><th>Cost / success (<span class="sc toast-name">ToaSt</span>)</th></tr>
             </thead>
             <tbody>
               <tr class="grp"><td colspan="5">UniVTAC (7 tasks, 140 episodes)</td></tr>
@@ -174,10 +187,10 @@
 <section class="section tint">
   <div class="container">
     <div class="metric-row">
-      <div class="metric"><div class="name">Our agent, UniVTAC</div><div class="big">+11.4 pp</div><div class="note">79.3% &rarr; 90.7%, raw images &rarr; <span class="sc">ToaSt</span></div></div>
-      <div class="metric"><div class="name">Our agent, OpenViTac</div><div class="big">+11.8 pp</div><div class="note">70.0% &rarr; 81.8%, raw images &rarr; <span class="sc">ToaSt</span></div></div>
-      <div class="metric"><div class="name">TacTalent, both</div><div class="big">+1.4 pp</div><div class="note">also better with <span class="sc">ToaSt</span>, as a drop-in text swap</div></div>
-      <div class="metric"><div class="name">Cost per success</div><div class="big">$0.42</div><div class="note">ours + <span class="sc">ToaSt</span> on UniVTAC, vs $1.65 for TacTalent + <span class="sc">ToaSt</span></div></div>
+      <div class="metric"><div class="name">Our agent, UniVTAC</div><div class="big">+11.4 pp</div><div class="note">79.3% &rarr; 90.7%, raw images &rarr; <span class="sc toast-name">ToaSt</span></div></div>
+      <div class="metric"><div class="name">Our agent, OpenViTac</div><div class="big">+11.8 pp</div><div class="note">70.0% &rarr; 81.8%, raw images &rarr; <span class="sc toast-name">ToaSt</span></div></div>
+      <div class="metric"><div class="name">TacTalent, both</div><div class="big">+1.4 pp</div><div class="note">also better with <span class="sc toast-name">ToaSt</span>, as a drop-in text swap</div></div>
+      <div class="metric"><div class="name">Cost per success</div><div class="big">$0.42</div><div class="note">ours + <span class="sc toast-name">ToaSt</span> on UniVTAC, vs $1.65 for TacTalent + <span class="sc toast-name">ToaSt</span></div></div>
     </div>
   </div>
 </section>
@@ -190,7 +203,7 @@
 
     <div class="prose">
       <p>
-        <strong><span class="sc">ToaSt</span></strong> reads the two fingertip gel images and returns, per pad, whether it
+        <strong><span class="sc toast-name">ToaSt</span></strong> reads the two fingertip gel images and returns, per pad, whether it
         is in <strong>contact</strong>, how deep the gel is pressed (<strong>indentation</strong>, a proxy for normal
         force), the <strong>centroid</strong> of the pressed area and the <strong>shear</strong> of the gel (the tangential
         load). At the object level it tracks <strong>in-hand rotation</strong> since the grasp began and flags
@@ -246,7 +259,7 @@ t0 = <span class="r">robo</span>.touch(<span class="s">"eef"</span>)  <span clas
 <section class="section" id="episodes">
   <div class="container">
     <h2 class="section-title">One seed, two agents</h2>
-    <p class="section-sub">The same agent on the same seed, without and with <span class="sc">ToaSt</span>. Each video shows the
+    <p class="section-sub">The same agent on the same seed, without and with <span class="sc toast-name">ToaSt</span>. Each video shows the
       scene camera, the wrist camera and the two gel images.</p>
 
     <div id="episode-viewer">
@@ -259,7 +272,7 @@ t0 = <span class="r">robo</span>.touch(<span class="s">"eef"</span>)  <span clas
           <div class="meta meta-fail"></div>
         </div>
         <div class="pane ours">
-          <div class="pane-head"><span class="who">Vision + <span class="sc">ToaSt</span> (ours)</span><span class="outcome ok">Solved</span></div>
+          <div class="pane-head"><span class="who">Vision + <span class="sc toast-name">ToaSt</span> (ours)</span><span class="outcome ok">Solved</span></div>
           <video class="video-success" controls muted loop playsinline preload="metadata"></video>
           <div class="meta meta-success"></div>
         </div>
