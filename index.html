@@ -2,723 +2,296 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- TODO: final title / description once the arXiv version is fixed. -->
-  <meta name="description"
-        content="ToaSt: Touch as State. A tactile interpreter that turns vision-based tactile images into a compact physical state that LLM agents read as numbers and use inside code.">
-  <meta name="keywords" content="ToaSt, tactile sensing, GelSight, LLM agents, code as policies, robot manipulation">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO: final title / description once the arXiv version is fixed. -->
   <title>ToaSt: Touch as State</title>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/index.js"></script>
+  <meta name="description"
+        content="ToaSt (Touch as State): a tactile interpreter that turns vision-based tactile images into a compact physical state that LLM agents read as numbers and use inside code.">
+  <meta name="keywords" content="ToaSt, tactile sensing, GelSight, LLM agents, code as policies, robot manipulation">
+  <link rel="stylesheet" href="./static/css/toast.css">
+  <script defer src="./static/js/page.js"></script>
 </head>
 <body>
 
+<header class="hero">
+  <div class="container">
+    <div class="wordmark" aria-label="ToaSt"><span class="wm-to">To</span><span class="wm-a">a</span><span class="wm-st">St</span></div>
+    <div class="acronym">
+      <i class="dot l"></i>
+      <span><b class="k1">To</b>uch <b class="k2">a</b>s <b class="k3">St</b>ate</span>
+      <i class="dot r"></i>
+    </div>
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <!-- TODO: replace with the paper's final title. Working title from docs/paper/outline.md. -->
-          <h1 class="title is-1 publication-title">
-            <span class="dnerf">ToaSt</span>: Touch as State for Agentic Robot Manipulation
-          </h1>
+    <!-- TODO: replace with the paper's final title (working title from docs/paper/outline.md). -->
+    <h1 class="paper-title"><span class="hl">Touch as State</span>: A Tactile Interpreter for<br>Agentic Robot Manipulation</h1>
 
-          <!-- TODO: authors, homepages and affiliations. Copy an author-block per author. -->
-          <div class="is-size-5 publication-authors todo">
-            <span class="author-block">
-              <a href="#">First Author</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="#">Second Author</a><sup>1</sup>,</span>
-            <span class="author-block">
-              <a href="#">Last Author</a><sup>1</sup>
-            </span>
-          </div>
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>KAIST</span>
-          </div>
+    <!-- TODO: authors, homepages and affiliations; one <a class="author"> per author. -->
+    <div class="authors todo">
+      <a class="author" href="#">First Author<sup>1</sup></a>,
+      <a class="author" href="#">Second Author<sup>1</sup></a>,
+      <a class="author" href="#">Last Author<sup>1&dagger;</sup></a>
+    </div>
+    <div class="affils"><span><sup>1</sup>KAIST</span></div>
+    <div class="corresp"><sup>&dagger;</sup>Corresponding author</div>
 
-          <div class="publication-venue-line">
-            <span class="venue-badge">arXiv 2026</span>
-          </div>
-
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- TODO: point Paper/arXiv at https://arxiv.org/pdf/XXXX.XXXXX and https://arxiv.org/abs/XXXX.XXXXX,
-                   and drop the disabled attribute + inline style. -->
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" disabled
-                   style="pointer-events: none; opacity: 0.6;">
-                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" disabled
-                   style="pointer-events: none; opacity: 0.6;">
-                  <span class="icon"><i class="ai ai-arxiv"></i></span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" disabled
-                   style="pointer-events: none; opacity: 0.6;">
-                  <span class="icon"><i class="fab fa-github"></i></span>
-                  <span>Code (Coming Soon)</span>
-                </a>
-              </span>
-            </div>
-          </div>
-
-          <div class="tldr">
-            <p>
-              <strong>TL;DR:</strong> <span class="dnerf">ToaSt</span> turns vision-based tactile images into a
-              small physical state (contact, indentation, shear, in-hand rotation, slip). LLM agents read it as
-              numbers and test it inside their code, which makes tactile agents both more successful and cheaper
-              to run.
-            </p>
-          </div>
-        </div>
-      </div>
+    <!-- TODO: point arXiv at https://arxiv.org/abs/XXXX.XXXXX and remove is-disabled; same for Code. -->
+    <div class="links">
+      <a class="btn is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>
+        arXiv (soon)
+      </a>
+      <a class="btn is-disabled" aria-disabled="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Code (soon)
+      </a>
     </div>
   </div>
-</section>
+
+  <nav class="section-nav" aria-label="Sections">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#episodes">Episodes</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </nav>
+</header>
 
 
-<section class="section overview-section">
-  <div class="container is-max-desktop">
-    <!-- TODO: teaser figure. Save it as static/images/overview.png and replace this div with:
-         <figure class="image overview-image"><img src="./static/images/overview.png" alt="ToaSt overview"></figure> -->
+<section class="section" id="overview" style="padding-top: 28px;">
+  <div class="container">
+    <!-- Numbers: docs/handoff/final_results.md, Table 1 (GPT-6 Astra xhigh; final 2026-11-13). TODO: check against the paper. -->
+    <div class="stat-cards">
+      <div class="stat-card">
+        <div class="kicker">UniVTAC</div>
+        <div class="value">90.7%<small>vs 79.3%</small></div>
+        <p>success of our code-as-policy agent with <span class="sc">ToaSt</span> readings, against the same agent given
+          raw tactile images (140 episodes).</p>
+        <a class="more" href="#results">The results &rarr;</a>
+      </div>
+      <div class="stat-card">
+        <div class="kicker">OpenViTac</div>
+        <div class="value">81.8%<small>vs 70.0%</small></div>
+        <p>the same comparison on a second simulated visuo-tactile benchmark with nine tasks (220 episodes).</p>
+        <a class="more" href="#episodes">The episodes &rarr;</a>
+      </div>
+      <div class="stat-card">
+        <div class="kicker">Cost per success</div>
+        <div class="value">4.5&times;<small>cheaper</small></div>
+        <p>$0.42 vs $1.87 per solved UniVTAC episode: our agent with <span class="sc">ToaSt</span> against TacTalent with raw
+          tactile images.</p>
+        <a class="more" href="#method">The method &rarr;</a>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 64px;">Abstract</h2>
+    <!-- TODO: paste the arXiv abstract; this paragraph is a stand-in drafted from the paper outline. -->
+    <div class="prose todo">
+      <p>
+        Vision-based tactile sensors produce images, and today those images reach robot policies and LLM agents as they
+        are. That is a poor interface: what a manipulation decision needs (is the object touching, how hard, where on the
+        pad, has it turned in the hand, is it slipping) is a handful of physical quantities that the consumer must dig out
+        of shading patterns, and code-writing agents cannot branch on an image at all. We propose
+        <span class="sc">ToaSt</span>, which treats <em>touch as state</em>: a light tactile interpreter, a frozen encoder
+        with small heads, maps gel images to a compact, physically grounded state. It plugs into two kinds of agents: a
+        <code>touch()</code> primitive with guarded motions for code-as-policy agents, and a drop-in text replacement for
+        image-based direct-action agents. On two simulated visuo-tactile benchmarks, UniVTAC and OpenViTac, replacing
+        tactile images with <span class="sc">ToaSt</span> readings raises success for both agent types, and our
+        code-as-policy agent with <span class="sc">ToaSt</span> costs several times less per success than the strongest
+        published tactile agent.
+      </p>
+    </div>
+
+    <!-- TODO: teaser figure. Save it as static/images/overview.png and replace this div with
+         <img src="./static/images/overview.png" alt="ToaSt overview" style="width:100%;margin-top:2.4rem;border-radius:12px"> -->
     <div class="todo-figure">Teaser figure goes here (static/images/overview.png)</div>
   </div>
 </section>
 
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <!-- TODO: paste the arXiv abstract; this paragraph is a stand-in drafted from the paper outline. -->
-        <div class="content has-text-justified todo">
-          <p>
-            Vision-based tactile sensors produce images, and today those images reach robot policies and LLM agents
-            as they are. That is a poor interface: the content a manipulation decision needs (is the object touching,
-            how hard, where on the pad, has it turned in the hand, is it slipping) is a handful of physical
-            quantities that the consumer must dig out of marker and shading patterns, and code-writing agents cannot
-            branch on an image at all. We propose <span class="dnerf">ToaSt</span>, which treats <em>touch as
-            state</em>: a light tactile interpreter, a frozen encoder with small heads, maps gel images to a compact,
-            physically grounded state. It plugs into two kinds of agents: a <code>touch()</code> primitive with
-            guarded motions for code-as-policy agents, and a drop-in text replacement for image-based direct-action
-            agents. On two simulated visuo-tactile benchmarks, UniVTAC and OpenViTac, replacing tactile images with
-            <span class="dnerf">ToaSt</span> readings raises success for both agent types, and our code-as-policy
-            agent with <span class="dnerf">ToaSt</span> costs several times less per success than the strongest
-            published tactile agent.
-          </p>
+<section class="section" id="results">
+  <div class="container wide">
+    <h2 class="section-title">Results</h2>
+    <p class="section-sub">Success and cost of two LLM agents on two benchmarks, given no touch, raw tactile images, or
+      <span class="sc">ToaSt</span> readings. Hover any bar for its numbers.</p>
+
+    <div class="figure-frame">
+      <div class="frame-title">Touch as numbers: more success, less cost</div>
+
+      <div class="legend" aria-hidden="true">
+        <span><i style="background: var(--c-vision)"></i>Vision only</span>
+        <span><i style="background: var(--c-raw)"></i>Vision + raw tactile images</span>
+        <span><i style="background: var(--c-toast)"></i>Vision + <span class="sc">ToaSt</span></span>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-panel">
+          <h4>(a) Success rate &uarr; <span class="tag">UniVTAC</span></h4>
+          <div class="chart" data-chart="UniVTAC:sr"></div>
+        </div>
+        <div class="fig-panel">
+          <h4>(b) Success rate &uarr; <span class="tag">OpenViTac</span></h4>
+          <div class="chart" data-chart="OpenViTac:sr"></div>
+        </div>
+        <div class="fig-panel">
+          <h4>(c) Cost per success &darr; <span class="tag">UniVTAC</span></h4>
+          <div class="chart" data-chart="UniVTAC:cost"></div>
+        </div>
+        <div class="fig-panel">
+          <h4>(d) Cost per success &darr; <span class="tag">OpenViTac</span></h4>
+          <div class="chart" data-chart="OpenViTac:cost"></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
+      <p class="fig-note">GPT-6 Astra (xhigh) drives every agent; 20 episodes per task. Cost is the mean cost of a successful
+        episode at list prices. Faded bars: TacTalent's vision-only and raw-image costs, estimated from the token counts in
+        its published episodes.</p>
 
-<section class="section">
-  <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3 has-text-centered">Method</h2>
-        <div class="content has-text-justified">
-          <p>
-            <strong><span class="dnerf">ToaSt</span></strong> reads the two fingertip gel images and returns, per
-            pad, whether it is in <strong>contact</strong>, how deep the gel is pressed (<strong>indentation</strong>,
-            a proxy for normal force), the <strong>centroid</strong> of the pressed area and the <strong>shear</strong>
-            of the gel (the tangential load). At the object level it tracks <strong>in-hand rotation</strong> since
-            the grasp began and flags <strong>slip</strong>. Each quantity is a number with a physical unit, so an
-            agent can compare it against a baseline instead of interpreting an image.
-          </p>
-        </div>
-
+      <details class="table-view">
+        <summary>Show as a table</summary>
         <div class="table-scroll">
-          <table class="table is-narrow is-fullwidth state-table">
+          <table class="data-table">
             <thead>
-              <tr><th>Field</th><th>Unit</th><th>What it means</th></tr>
+              <tr><th>Benchmark / agent</th><th>Vision only</th><th>+ raw tactile images</th><th>+ <span class="sc">ToaSt</span></th><th>Cost / success (<span class="sc">ToaSt</span>)</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>contact</code></td><td>bool</td><td>The gel is pressed in by more than 0.1&nbsp;mm over a small area.</td></tr>
-              <tr><td><code>indentation</code></td><td>mm</td><td>Depth at the deepest point; a proxy for normal force.</td></tr>
-              <tr><td><code>centroid</code></td><td>mm (x, y, z)</td><td>Centre of the pressed area, in the gripper or robot base frame.</td></tr>
-              <tr><td><code>shear</code></td><td>mm (x, y, z)</td><td>Mean sideways displacement of the gel; points against the motion when the object resists it.</td></tr>
-              <tr><td><code>inhand_rot</code></td><td>deg (rotation vector)</td><td>How the held object has turned in the hand since contact onset.</td></tr>
-              <tr><td><code>slip</code></td><td>bool</td><td>The object moved more than 0.5&nbsp;mm or 1&deg; along the pads since the previous reading.</td></tr>
+              <tr class="grp"><td colspan="5">UniVTAC (7 tasks, 140 episodes)</td></tr>
+              <tr><td>TacTalent (direct action)</td><td>70.7%</td><td>93.6%</td><td>95.0%</td><td>$1.65</td></tr>
+              <tr class="ours"><td>Ours (code as policy)</td><td>52.9%</td><td>79.3%</td><td>90.7%</td><td>$0.42</td></tr>
+              <tr class="grp"><td colspan="5">OpenViTac (9 tasks, 220 episodes)</td></tr>
+              <tr><td>TacTalent (direct action)</td><td>77.3%</td><td>81.8%</td><td>83.2%</td><td>$1.70</td></tr>
+              <tr class="ours"><td>Ours (code as policy)</td><td>58.2%</td><td>70.0%</td><td>81.8%</td><td>$0.46</td></tr>
             </tbody>
           </table>
         </div>
-
-        <div class="content has-text-justified">
-          <p>
-            <strong>Code-as-policy agents</strong> call <code>robo.touch()</code> whenever they like, at no cost in
-            time or tokens, and pass an <code>until=</code> condition to any motion. The motion then stops on a
-            tactile event, which makes guarded moves, slip reflexes and reactive loops possible without another LLM
-            call. <strong>Direct-action agents</strong> that were given tactile images receive the same readings as
-            text instead; nothing else in the agent changes.
-          </p>
-        </div>
-
-        <figure class="code-figure">
-<pre><span class="c"># Excerpt of code written by the agent (UniVTAC, Insert Hole).</span>
-<span class="c"># The move stops when the peg is pushed against the rim (shear)</span>
-<span class="c"># or the contact shifts on the pad (centroid).</span>
-t0 = robo.touch(<span class="k">"eef"</span>)  <span class="c"># baseline when the phase starts</span>
-robo.move_to(target, quat, max_step_m=<span class="k">0.0007</span>,
-             until=<span class="k">lambda</span> t: (t.delta(t0).shear_mm <span class="k">or</span> <span class="k">0</span>) &gt; <span class="k">1.2</span>
-                          <span class="k">or</span> (t.delta(t0).centroid_mm <span class="k">or</span> <span class="k">0</span>) &gt; <span class="k">2.0</span>)</pre>
-          <figcaption>A guarded motion: the move stops as soon as the pads feel the peg catch, with no LLM call in the loop.</figcaption>
-        </figure>
-
-        <!-- TODO: method figure. Save it as static/images/method.png and uncomment:
-        <figure class="image method-image">
-          <img src="./static/images/method.png" alt="ToaSt method overview">
-        </figure>
-        -->
-      </div>
+      </details>
     </div>
   </div>
 </section>
 
 
-<section class="section" id="results">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Results</h2>
+<section class="section tint">
+  <div class="container">
+    <div class="metric-row">
+      <div class="metric"><div class="name">Our agent, UniVTAC</div><div class="big">+11.4 pp</div><div class="note">79.3% &rarr; 90.7%, raw images &rarr; <span class="sc">ToaSt</span></div></div>
+      <div class="metric"><div class="name">Our agent, OpenViTac</div><div class="big">+11.8 pp</div><div class="note">70.0% &rarr; 81.8%, raw images &rarr; <span class="sc">ToaSt</span></div></div>
+      <div class="metric"><div class="name">TacTalent, both</div><div class="big">+1.4 pp</div><div class="note">also better with <span class="sc">ToaSt</span>, as a drop-in text swap</div></div>
+      <div class="metric"><div class="name">Cost per success</div><div class="big">$0.42</div><div class="note">ours + <span class="sc">ToaSt</span> on UniVTAC, vs $1.65 for TacTalent + <span class="sc">ToaSt</span></div></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Numbers: docs/handoff/final_results.md, Table 1 (GPT-6 Astra xhigh, 20 episodes per task; final 2026-11-13).
-         TODO: check against the numbers in the paper. -->
-    <div class="highlight-numbers">
-      <div class="stat"><div class="value">90.7%</div><div class="label">UniVTAC success, our agent + <span class="dnerf">ToaSt</span> (vs 79.3% with raw tactile images)</div></div>
-      <div class="stat"><div class="value">81.8%</div><div class="label">OpenViTac success, our agent + <span class="dnerf">ToaSt</span> (vs 70.0% with raw tactile images)</div></div>
-      <div class="stat"><div class="value">$0.42&ndash;0.57</div><div class="label">Mean cost per success, our agent (TacTalent: $1.45&ndash;2.00)</div></div>
+
+<section class="section" id="method">
+  <div class="container">
+    <h2 class="section-title">Method</h2>
+    <p class="section-sub">A tactile image becomes a few numbers that code can test and an LLM can read cheaply</p>
+
+    <div class="prose">
+      <p>
+        <strong><span class="sc">ToaSt</span></strong> reads the two fingertip gel images and returns, per pad, whether it
+        is in <strong>contact</strong>, how deep the gel is pressed (<strong>indentation</strong>, a proxy for normal
+        force), the <strong>centroid</strong> of the pressed area and the <strong>shear</strong> of the gel (the tangential
+        load). At the object level it tracks <strong>in-hand rotation</strong> since the grasp began and flags
+        <strong>slip</strong>. Each quantity carries a physical unit, so an agent compares it against a baseline instead
+        of interpreting an image.
+      </p>
     </div>
 
     <div class="table-scroll">
-      <table class="table is-narrow results-table">
-        <thead>
-          <tr>
-            <th>Benchmark / agent</th>
-            <th>Vision only</th>
-            <th>Vision + raw tactile images</th>
-            <th>Vision + <span class="dnerf">ToaSt</span></th>
-          </tr>
-        </thead>
+      <table class="field-table">
+        <thead><tr><th>Field</th><th>Unit</th><th>What it means</th></tr></thead>
         <tbody>
-          <tr class="group"><td colspan="4">UniVTAC (7 tasks, 140 episodes)</td></tr>
-          <tr><td>TacTalent (direct action)</td><td>70.7</td><td>93.6</td><td>95.0</td></tr>
-          <tr class="ours"><td>Ours (code as policy)</td><td>52.9</td><td>79.3</td><td>90.7</td></tr>
-          <tr class="group"><td colspan="4">OpenViTac (9 tasks, 220 episodes)</td></tr>
-          <tr><td>TacTalent (direct action)</td><td>77.3</td><td>81.8</td><td>83.2</td></tr>
-          <tr class="ours"><td>Ours (code as policy)</td><td>58.2</td><td>70.0</td><td>81.8</td></tr>
+          <tr><td><code>contact</code></td><td>bool</td><td>The gel is pressed in by more than 0.1&nbsp;mm over a small area.</td></tr>
+          <tr><td><code>indentation</code></td><td>mm</td><td>Depth at the deepest point; a proxy for normal force.</td></tr>
+          <tr><td><code>centroid</code></td><td>mm (x, y, z)</td><td>Centre of the pressed area, in the gripper or robot base frame.</td></tr>
+          <tr><td><code>shear</code></td><td>mm (x, y, z)</td><td>Mean sideways displacement of the gel; points against the motion when the object resists it.</td></tr>
+          <tr><td><code>inhand_rot</code></td><td>deg</td><td>How the held object has turned in the hand since contact onset (rotation vector).</td></tr>
+          <tr><td><code>slip</code></td><td>bool</td><td>The object moved more than 0.5&nbsp;mm or 1&deg; along the pads since the previous reading.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="table-caption">
-      Success rate (%), GPT-6 Astra (xhigh) for every agent, 20 episodes per task. Replacing tactile images with
-      <span class="dnerf">ToaSt</span> readings helps both agents on both benchmarks.
-    </p>
 
-    <h3 class="title is-4 has-text-centered" style="margin-top: 3.5rem;">Episodes</h3>
-    <p class="results-intro has-text-centered">
-      The same agent on the same seed, without and with <span class="dnerf">ToaSt</span>. Each video shows the scene
-      camera, the wrist camera and the two gel images. Click a seed to switch episodes.
-    </p>
-
-    <h3 class="platform-header">UniVTAC</h3>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task A</span>
-        <span class="task-name">Lift Bottle</span>
+    <div class="plug-cards">
+      <div class="plug-card">
+        <h4>Code-as-policy agents</h4>
+        <p>Call <code>robo.touch()</code> whenever they like, at no cost in time or tokens, and pass an <code>until=</code>
+          condition to any motion. The motion stops on a tactile event, so guarded moves, slip reflexes and reactive loops
+          need no extra LLM call.</p>
       </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/lift_bottle/2010003_vision.mp4"
-                  data-success="./videos/lift_bottle/2010003_toast.mp4">Seed 2010003</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/lift_bottle/2010008_vision.mp4"
-                  data-success="./videos/lift_bottle/2010008_toast.mp4">Seed 2010008</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/lift_bottle/2010003_vision.jpg"
-                 src="./videos/lift_bottle/2010003_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/lift_bottle/2010003_toast.jpg"
-                 src="./videos/lift_bottle/2010003_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
+      <div class="plug-card alt">
+        <h4>Direct-action agents</h4>
+        <p>Agents that were given tactile images receive the same readings as text instead. Nothing else in the agent
+          changes, and each step costs fewer tokens.</p>
       </div>
     </div>
 
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task B</span>
-        <span class="task-name">Pull-out Key</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/pull_out_key/2010002_vision.mp4"
-                  data-success="./videos/pull_out_key/2010002_toast.mp4">Seed 2010002</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/pull_out_key/2010003_vision.mp4"
-                  data-success="./videos/pull_out_key/2010003_toast.mp4">Seed 2010003</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/pull_out_key/2010002_vision.jpg"
-                 src="./videos/pull_out_key/2010002_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/pull_out_key/2010002_toast.jpg"
-                 src="./videos/pull_out_key/2010002_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
+    <div class="code-cell">
+<pre><span class="c"># the agent's own code (UniVTAC, Insert Hole): stop the move when the peg catches the rim</span>
+t0 = <span class="r">robo</span>.touch(<span class="s">"eef"</span>)  <span class="c"># baseline when the phase starts</span>
+<span class="r">robo</span>.move_to(target, quat, max_step_m=<span class="n">0.0007</span>,
+             until=<span class="k">lambda</span> t: (t.delta(t0).shear_mm <span class="k">or</span> <span class="n">0</span>) &gt; <span class="n">1.2</span>
+                          <span class="k">or</span> (t.delta(t0).centroid_mm <span class="k">or</span> <span class="n">0</span>) &gt; <span class="n">2.0</span>)</pre>
     </div>
+    <p class="code-caption">A guarded motion: shear or a shift of the contact on the pad ends the move, with no LLM call in the loop.</p>
 
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task C</span>
-        <span class="task-name">Put Bottle in Shelf</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/put_bottle_in_shelf/2010001_vision.mp4"
-                  data-success="./videos/put_bottle_in_shelf/2010001_toast.mp4">Seed 2010001</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/put_bottle_in_shelf/2010003_vision.mp4"
-                  data-success="./videos/put_bottle_in_shelf/2010003_toast.mp4">Seed 2010003</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/put_bottle_in_shelf/2010001_vision.jpg"
-                 src="./videos/put_bottle_in_shelf/2010001_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/put_bottle_in_shelf/2010001_toast.jpg"
-                 src="./videos/put_bottle_in_shelf/2010001_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task D</span>
-        <span class="task-name">Insert Hole</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/insert_hole/2010001_vision.mp4"
-                  data-success="./videos/insert_hole/2010001_toast.mp4">Seed 2010001</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/insert_hole/2010002_vision.mp4"
-                  data-success="./videos/insert_hole/2010002_toast.mp4">Seed 2010002</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_hole/2010001_vision.jpg"
-                 src="./videos/insert_hole/2010001_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_hole/2010001_toast.jpg"
-                 src="./videos/insert_hole/2010001_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task E</span>
-        <span class="task-name">Insert HDMI</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/insert_HDMI/2010004_vision.mp4"
-                  data-success="./videos/insert_HDMI/2010004_toast.mp4">Seed 2010004</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/insert_HDMI/2010009_vision.mp4"
-                  data-success="./videos/insert_HDMI/2010009_toast.mp4">Seed 2010009</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_HDMI/2010004_vision.jpg"
-                 src="./videos/insert_HDMI/2010004_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_HDMI/2010004_toast.jpg"
-                 src="./videos/insert_HDMI/2010004_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="platform-header">OpenViTac</h3>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task F</span>
-        <span class="task-name">Grasp Fragile Chip</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/grasp_fragile_chip/10057_vision.mp4"
-                  data-success="./videos/grasp_fragile_chip/10057_toast.mp4">Seed 10057</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/grasp_fragile_chip/10061_vision.mp4"
-                  data-success="./videos/grasp_fragile_chip/10061_toast.mp4">Seed 10061</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/grasp_fragile_chip/10057_vision.jpg"
-                 src="./videos/grasp_fragile_chip/10057_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/grasp_fragile_chip/10057_toast.jpg"
-                 src="./videos/grasp_fragile_chip/10057_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task G</span>
-        <span class="task-name">Hardness Classify</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/hardness_classify/10003_vision.mp4"
-                  data-success="./videos/hardness_classify/10003_toast.mp4">Seed 10003</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/hardness_classify/10013_vision.mp4"
-                  data-success="./videos/hardness_classify/10013_toast.mp4">Seed 10013</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/hardness_classify/10003_vision.jpg"
-                 src="./videos/hardness_classify/10003_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/hardness_classify/10003_toast.jpg"
-                 src="./videos/hardness_classify/10003_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task H</span>
-        <span class="task-name">Roughness Classify</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/roughness_classify/10013_vision.mp4"
-                  data-success="./videos/roughness_classify/10013_toast.mp4">Seed 10013</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/roughness_classify/10049_vision.mp4"
-                  data-success="./videos/roughness_classify/10049_toast.mp4">Seed 10049</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/roughness_classify/10013_vision.jpg"
-                 src="./videos/roughness_classify/10013_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/roughness_classify/10013_toast.jpg"
-                 src="./videos/roughness_classify/10013_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task I</span>
-        <span class="task-name">Roughness Regrasp</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/roughness_regrasp/10002_vision.mp4"
-                  data-success="./videos/roughness_regrasp/10002_toast.mp4">Seed 10002</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/roughness_regrasp/10007_vision.mp4"
-                  data-success="./videos/roughness_regrasp/10007_toast.mp4">Seed 10007</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/roughness_regrasp/10002_vision.jpg"
-                 src="./videos/roughness_regrasp/10002_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/roughness_regrasp/10002_toast.jpg"
-                 src="./videos/roughness_regrasp/10002_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task J</span>
-        <span class="task-name">Pull Drawer</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/pull_drawer/10066_vision.mp4"
-                  data-success="./videos/pull_drawer/10066_toast.mp4">Seed 10066</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/pull_drawer/10066_vision.jpg"
-                 src="./videos/pull_drawer/10066_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/pull_drawer/10066_toast.jpg"
-                 src="./videos/pull_drawer/10066_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task K</span>
-        <span class="task-name">Turn Gear Pair</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/turn_gear_pair/10011_vision.mp4"
-                  data-success="./videos/turn_gear_pair/10011_toast.mp4">Seed 10011</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/turn_gear_pair/10030_vision.mp4"
-                  data-success="./videos/turn_gear_pair/10030_toast.mp4">Seed 10030</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/turn_gear_pair/10011_vision.jpg"
-                 src="./videos/turn_gear_pair/10011_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/turn_gear_pair/10011_toast.jpg"
-                 src="./videos/turn_gear_pair/10011_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task L</span>
-        <span class="task-name">Insert USB</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/insert_USB/10009_vision.mp4"
-                  data-success="./videos/insert_USB/10009_toast.mp4">Seed 10009</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/insert_USB/10047_vision.mp4"
-                  data-success="./videos/insert_USB/10047_toast.mp4">Seed 10047</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_USB/10009_vision.jpg"
-                 src="./videos/insert_USB/10009_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_USB/10009_toast.jpg"
-                 src="./videos/insert_USB/10009_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task M</span>
-        <span class="task-name">Insert Block (v1)</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/insert_block_v1/10003_vision.mp4"
-                  data-success="./videos/insert_block_v1/10003_toast.mp4">Seed 10003</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/insert_block_v1/10008_vision.mp4"
-                  data-success="./videos/insert_block_v1/10008_toast.mp4">Seed 10008</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_block_v1/10003_vision.jpg"
-                 src="./videos/insert_block_v1/10003_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_block_v1/10003_toast.jpg"
-                 src="./videos/insert_block_v1/10003_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="task-card">
-      <div class="task-header">
-        <span class="task-badge">Task N</span>
-        <span class="task-name">Insert Block (v2)</span>
-      </div>
-      <div class="task-variant">
-        <span class="variant-label">Episode</span>
-        <div class="variant-options">
-          <button type="button" class="variant-btn is-active"
-                  data-fail="./videos/insert_block_v2/10002_vision.mp4"
-                  data-success="./videos/insert_block_v2/10002_toast.mp4">Seed 10002</button>
-          <button type="button" class="variant-btn"
-                  data-fail="./videos/insert_block_v2/10005_vision.mp4"
-                  data-success="./videos/insert_block_v2/10005_toast.mp4">Seed 10005</button>
-        </div>
-      </div>
-      <div class="task-videos">
-        <div class="video-block">
-          <video class="video-fail" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_block_v2/10002_vision.jpg"
-                 src="./videos/insert_block_v2/10002_vision.mp4"></video>
-          <p class="video-caption fail">Vision only (Failure)</p>
-        </div>
-        <div class="video-block">
-          <video class="video-success" controls muted loop playsinline preload="metadata"
-                 poster="./videos/insert_block_v2/10002_toast.jpg"
-                 src="./videos/insert_block_v2/10002_toast.mp4"></video>
-          <p class="video-caption success">Vision + <span class="dnerf">ToaSt</span> (Ours; Success)</p>
-        </div>
-      </div>
-    </div>
+    <!-- TODO: method figure. Save it as static/images/method.png and uncomment:
+    <img src="./static/images/method.png" alt="ToaSt method overview" style="width:100%;margin-top:2rem;border-radius:12px">
+    -->
   </div>
 </section>
 
 
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
+<section class="section" id="episodes">
+  <div class="container">
+    <h2 class="section-title">One seed, two agents</h2>
+    <p class="section-sub">The same agent on the same seed, without and with <span class="sc">ToaSt</span>. Each video shows the
+      scene camera, the wrist camera and the two gel images.</p>
+
+    <div id="episode-viewer">
+      <div class="task-picker"></div>
+      <div class="seed-row"><span class="lbl">Episode</span><span class="seeds"></span></div>
+      <div class="compare">
+        <div class="pane">
+          <div class="pane-head"><span class="who">Vision only</span><span class="outcome fail">Failed</span></div>
+          <video class="video-fail" controls muted loop playsinline preload="metadata"></video>
+          <div class="meta meta-fail"></div>
+        </div>
+        <div class="pane ours">
+          <div class="pane-head"><span class="who">Vision + <span class="sc">ToaSt</span> (ours)</span><span class="outcome ok">Solved</span></div>
+          <video class="video-success" controls muted loop playsinline preload="metadata"></video>
+          <div class="meta meta-success"></div>
+        </div>
+      </div>
+    </div>
+    <p class="episodes-note">Simulation, GPT-6 Astra (xhigh), our code-as-policy agent.</p>
+  </div>
+</section>
+
+
+<section class="section" id="bibtex">
+  <div class="container">
+    <h2 class="section-title">BibTeX</h2>
     <!-- TODO: replace with the arXiv BibTeX (key, authors, eprint). -->
-    <pre class="todo"><code>@misc{toast2026,
-      title={ToaSt: Touch as State for Agentic Robot Manipulation},
-      author={First Author and Second Author and Last Author},
-      year={2026},
-      eprint={XXXX.XXXXX},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-}</code></pre>
+    <div class="bibtex todo"><pre>@article{toast2026,
+  title={Touch as State: A Tactile Interpreter for Agentic Robot Manipulation},
+  author={First Author and Second Author and Last Author},
+  journal={arXiv preprint arXiv:XXXX.XXXXX},
+  year={2026}
+}</pre></div>
   </div>
 </section>
 
 
 <footer class="footer">
   <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
-            Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-          <p>
-            The source code of this website is adapted from <a href="https://github.com/jiminlx/MoSS">MoSS</a>, which
-            borrows from <a href="https://github.com/nerfies/nerfies.github.io">nerfies.github.io</a>.
-          </p>
-        </div>
-      </div>
-    </div>
+    This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project
+    Page Template</a>, which was adopted from the <a href="https://nerfies.github.io">Nerfies</a> project page; its layout
+    follows <a href="https://dagroup-pku.github.io/PyRUA-Lean/">PyRUA-Lean</a>. It is licensed under a
+    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0
+    International License</a>.<br>
+    KAIST
   </div>
 </footer>
 
