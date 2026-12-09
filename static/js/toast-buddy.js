@@ -18,6 +18,7 @@
  * then rests in the act's end pose. If there is no room beside the element, the station is a plain one.
  *   <figure data-toast="right" data-toast-act="fall">  walks off this figure's corner, lands flat, gets buttered
  *   <div data-toast="left" data-toast-act="cannon">      fired from a toaster in the left margin to the right one
+ *   data-toast-flip                                       plays the act mirrored (cannon: right margin to the left one)
  *   <div data-toast="right" data-toast-act="spatula">    a robot arm out of the wall smacks it with a spatula (right margin)
  *   <h2><span data-toast="right" data-toast-act="crawl">  climbs into a toaster just right of it for a nap
  *
@@ -99,6 +100,9 @@
       stride: 0.22,           // ground covered per step, in body heights (smaller = busier little legs)
       cadence: Infinity,      // most steps per second; past it the legs skip whole steps instead of speeding up
       ease: 10,               // how quickly the scroll is judged settled at a spot (higher = sooner)
+      page: null,             // the element holding all of the page's content (see pin)
+      pin: 0,                 // > 0: while an act plays, the page holds still and the scroll plays the act instead, this
+                              // many screen heights of scroll per second of act (needs page); 0: acts play once, in time
       turn: 45,               // degrees it turns toward where it walks (0 = always faces you, 90 = side on)
       boil: true,             // marker lines shimmer a little, like hand-drawn animation
       selector: '[data-toast]',
@@ -108,8 +112,12 @@
       override: null,
       onPoke: null,
       overrideBounds: null,
+      limbs: null,            // () => a CSS colour for the arms and legs (re-read when <html>'s theme changes); default ink
     }, opts || {});
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Where the page is scrolled to, in layout px: window.scrollY less the scroll spent holding the page still for
+    // acts (see pins below). Everything glued to the page works in these.
+    let scrollY = window.scrollY;
     if (reduced) o.boil = false;
 
     /* ---------- the canvas: only as big as what it draws, in the page ----------
@@ -140,6 +148,11 @@
     const toon = (color, extra) => new T.MeshToonMaterial(Object.assign({ color, gradientMap: grad }, extra || {}));
     const inkMat = new T.MeshBasicMaterial({ color: INK, side: T.BackSide });
     const inkFlat = new T.MeshBasicMaterial({ color: INK });
+    // the arms and legs are bare lines, so on a dark page they take a light colour (o.limbs) to stay visible
+    const limbMat = new T.MeshBasicMaterial({ color: INK });
+    function paintLimbs() { const c = o.limbs && String(o.limbs() || '').trim(); limbMat.color.set(c ? new T.Color(c) : new T.Color(INK)); }
+    paintLimbs();
+    if (o.limbs) new MutationObserver(paintLimbs).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     const hiddenMat = new T.MeshBasicMaterial({ visible: false });
 
     function smoothSides(geo, all) {
@@ -250,8 +263,8 @@
 
     function tube(pts, r) {
       const geo = new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1], p[2]))), 24, r, 10, false);
-      const m = new T.Mesh(geo, inkFlat);
-      for (const p of [pts[0], pts[pts.length - 1]]) { const cap = new T.Mesh(new T.SphereGeometry(r, 12, 8), inkFlat); cap.position.set(p[0], p[1], p[2]); m.add(cap); }
+      const m = new T.Mesh(geo, limbMat);
+      for (const p of [pts[0], pts[pts.length - 1]]) { const cap = new T.Mesh(new T.SphereGeometry(r, 12, 8), limbMat); cap.position.set(p[0], p[1], p[2]); m.add(cap); }
       return m;
     }
     function ball(r, color) {
@@ -408,7 +421,7 @@
 
     /* ---------- state ---------- */
     // shared state; each mascot on the page (one per spot) also has its own: see newBuddy()
-    const S = { sc: scrollY, scV: 0, face: '', forceSleepy: false, enabled: true, R: null };
+    const S = { sc: scrollY, scV: 0, vs: window.scrollY, vV: 0, face: '', forceSleepy: false, enabled: true, R: null };
     const newBuddy = () => ({ gait: 0, poke: 0, sqV: 0, sqA: 0, blinkAt: 1 + Math.random() * 3, blinkUntil: 0, melt: 0, yaw: 0 });
     let W = 1, H = 1, px = 1, sz = 1;                  // screen width and height
     const LH = LEG + 0.02, MID = 1.1;               // pivot height above the feet, body centre above the pivot (model units)
@@ -461,7 +474,8 @@
         // lands below the figure, or for a figure taller than the screen, two thirds of a screen down the margin
         geom(r) { const b = r.top + r.height; return { l: r.left, r: r.right, t: r.top, b, floor: Math.min(b + 0.95 * sz, r.top + 0.62 * H), land: r.right + 0.8 * sz }; },
         trigger: g => g.t - 0.2 * H,               // starts with the top corner near the top of the screen
-        bounds: g => ({ x: g.r - 1.2 * sz, y: g.t - 2.6 * sz, w: g.land - g.r + 2.2 * sz, h: g.floor - g.t + 3.1 * sz }),
+        // lying flat on its face, the slice reaches well below where it lands; the puffs spread either side
+        bounds: g => ({ x: g.r - 1.2 * sz, y: g.t - 2.6 * sz, w: g.land - g.r + 2.4 * sz, h: g.floor - g.t + 4.0 * sz }),
         start: g => ({ x: g.r - 0.75 * sz, y: g.t }),
         end: g => ({ x: g.land, y: g.floor }),
         pose(p, g, P, A, t) {
@@ -505,7 +519,7 @@
         },
         start: g => ({ x: g.xS, y: g.Fy }),
         end: g => ({ x: g.xR, y: g.Fy }),
-        trigger: g => g.Fy - 0.62 * H,             // launch point 62% down the screen: room for the arc above it
+        trigger: g => g.Fy - 0.38 * H,             // launch point 38% down the screen: room for the arc above it
         bounds: g => ({ x: 0, y: g.Fy - 0.62 * H, w: W, h: 0.62 * H + 0.5 * sz }),   // the flight crosses the page
         toasterAt(p, g) {
           const x = g.xT + K(p, [[0, -0.45 * W], [0.07, 0], [0.42, 0], [0.445, -0.45 * sz], [0.62, -0.2 * sz], [0.75, 0], [0.92, 0], [1, -0.45 * W]]);
@@ -668,17 +682,28 @@
         rest(g, P, A, t) { this.pose(1, g, P, A, t); },
       },
     };
+    // data-toast-flip plays an act mirrored left to right: it is worked out on the mirrored page, then reflected back
+    const flipR = r => ({ left: W - r.right, right: W - r.left, top: r.top, width: r.width, height: r.height });
+    const flipPt = q => ({ x: W - q.x, y: q.y });
+    const flipBox = q => ({ x: W - q.x - q.w, y: q.y, w: q.w, h: q.h });
+    const actRect = b => (b.flip ? flipR(pageRect(b.el)) : pageRect(b.el));
     const actOf = (el, r) => {                         // the act a station plays, if it has room for it here
       if (reduced) return null;
       const a = ACTS[el.getAttribute('data-toast-act')];
-      return a && a.fits(r) ? a : null;
+      return a && a.fits(el.hasAttribute('data-toast-flip') ? flipR(r) : r) ? a : null;
     };
+    function flipAll(P, A) {                           // reflect a pose and its props (screen px) left to right
+      P.flip = true; P.x = W - P.x; if (P.fly) { P.fly.x = W - P.fly.x; P.fly.rot = -P.fly.rot; }
+      if (A.toaster) A.toaster.x = W - A.toaster.x;
+      if (A.spat) { A.spat.x = W - A.spat.x; A.spat.rot = -A.spat.rot; }
+      for (const L of [A.puffs, A.crumbs, A.zzz]) for (const q of L) if (q) q.x = W - q.x;
+    }
     // page px -> screen px for a pose and its props (acts are glued to the page)
     function toScreenAll(P, A) {
       const dy = scrollY;
       P.y -= dy; P.floorY -= dy; if (P.fly) P.fly.y -= dy;
       if (A.toaster) A.toaster = Object.assign({}, A.toaster, { y: A.toaster.y - dy });
-      if (A.spat) A.spat.y -= dy;
+      if (A.spat) A.spat = Object.assign({}, A.spat, { y: A.spat.y - dy });
       for (const L of [A.puffs, A.crumbs, A.zzz]) for (const q of L) if (q) q.y -= dy;
     }
 
@@ -704,15 +729,16 @@
       return { left: r.left, right: r.right, top: r.top + scrollY, width: r.width, height: r.height };
     }
     const mem = new WeakMap();                        // per element, across rebuilds: { I, played, t0 (playing), reached }
-    function build() {
-      const maxS = Math.max(0, document.documentElement.scrollHeight - H), first = o.start ? o.start() : 0;
+    function build(keepPlace) {                       // keepPlace false: the page has been moved; take the scroll as it is
+      const keep = built && keepPlace !== false ? pinWhere() : null;
+      const maxS = Math.max(0, (o.page ? o.page.offsetHeight : document.documentElement.scrollHeight) - H), first = o.start ? o.start() : 0;
       const beats = [];
       for (const el of document.querySelectorAll(o.selector)) {
-        const r = pageRect(el), side = el.getAttribute('data-toast') || 'left', act = actOf(el, r);
+        const r = pageRect(el), side = el.getAttribute('data-toast') || 'left', act = actOf(el, r), flip = !!act && el.hasAttribute('data-toast-flip');
         if (!mem.has(el)) mem.set(el, { I: newBuddy(), played: false, t0: null, reached: null, entered: false, entering: null, exited: false, exiting: null });
-        const b = { kind: 'station', el, side, act, r, m: mem.get(el), point: el.hasAttribute('data-toast-point') && !act, sleep: el.hasAttribute('data-toast-sleep') && !act,
+        const b = { kind: 'station', el, side, act, flip, r, m: mem.get(el), point: el.hasAttribute('data-toast-point') && !act, sleep: el.hasAttribute('data-toast-sleep') && !act,
           enter: el.hasAttribute('data-toast-enter') && !reduced, exit: el.hasAttribute('data-toast-exit') && !reduced };
-        if (act) { b.g = act.geom(r); b.a = act.start(b.g); b.z = act.end(b.g); }
+        if (act) { b.g = act.geom(flip ? flipR(r) : r); b.a = act.start(b.g); b.z = act.end(b.g); if (flip) { b.a = flipPt(b.a); b.z = flipPt(b.z); } }
         else b.a = b.z = spotOf(r, side, parseFloat(el.getAttribute('data-toast-x')));
         b.x = b.z.x; b.y = b.z.y;
         // reached when its element's middle comes to the middle of the screen, or when its act says
@@ -723,11 +749,80 @@
       beats.sort((a, b) => a.s0 - b.s0);
       beats.forEach((b, i) => { b.index = i; });
       TL = { beats };
+      // each act holds the page still where it starts, for o.pin screen heights of scroll per second of act
+      PINS = [];
+      if (o.page && o.pin > 0 && S.enabled) {
+        let extra = 0;
+        // (an act within half a screen of the page's end plays in time instead: nobody keeps scrolling there)
+        for (const b of beats) if (b.act && b.s0 < maxS - 0.5 * H) {
+          const q = { b, at: b.s0, len: Math.round(b.act.dur * o.pin * H) };
+          q.v0 = q.at + extra; extra += q.len; b.sa = q.v0; b.sb = q.v0 + q.len; PINS.push(q);
+        }
+      }
+      layoutPins(keep);
+      if (built && keepPlace === false) { S.sc = scrollY; S.scV = 0; S.vs = window.scrollY; S.vV = 0; }
+      built = true;
     }
+
+    /* ---------- pins: while an act plays, the page holds still and scrolling plays the act ----------
+       The page's content (o.page) is taken out of the flow; a spacer after it is as tall as the content plus every
+       pin's stretch of scroll. Between pins the content sits further down by the pins already scrolled through
+       (position absolute), so it scrolls as usual; in a pin it is fixed to the screen where the pin started, and the
+       scroll only moves the act along. Scrolling back up plays it backwards. */
+    let PINS = [], spacer = null, placed = { mode: '', top: NaN }, built = false;
+    const lToV = l => PINS.reduce((v, q) => v + (q.at < l ? q.len : 0), l);       // layout px -> scroll px
+    function place() {
+      const v = window.scrollY; let off = 0, pin = null;
+      for (const q of PINS) { if (v <= q.v0) break; if (v < q.v0 + q.len) { pin = q; off += v - q.v0; break; } off += q.len; }
+      scrollY = v - off;
+      if (!PINS.length) return;
+      const mode = pin ? 'fixed' : 'absolute', top = pin ? -pin.at : off;
+      if (mode !== placed.mode || top !== placed.top) { o.page.style.position = mode; o.page.style.top = top + 'px'; placed = { mode, top }; }
+    }
+    // where the scroll is, in terms a rebuild keeps (part way through a pin, or a layout position)
+    function pinWhere() {
+      const v = window.scrollY;
+      for (const q of PINS) if (v > q.v0 && v < q.v0 + q.len) return { el: q.b.el, f: (v - q.v0) / q.len, l: scrollY };
+      return { l: scrollY };
+    }
+    function layoutPins(keep) {
+      const PG = o.page; if (!PG) return;
+      const total = PINS.reduce((s, q) => s + q.len, 0);
+      if (total) {                                   // the spacer first, so the page never gets shorter in between
+        if (!spacer) { spacer = document.createElement('div'); spacer.setAttribute('aria-hidden', 'true'); PG.after(spacer); }
+        spacer.style.height = (PG.offsetHeight + total) + 'px';
+        PG.style.left = '0'; PG.style.right = '0';
+        document.documentElement.style.overflowAnchor = 'none';    // the browser must not "correct" the scroll for us
+      } else if (placed.mode) {                      // back in the flow
+        PG.style.position = 'relative'; PG.style.top = PG.style.left = PG.style.right = '';
+        if (spacer) spacer.style.height = '0px';
+        document.documentElement.style.overflowAnchor = '';
+      }
+      if (!total) placed = { mode: '', top: NaN };
+      if (keep) {                                    // stay where you were
+        const q = keep.el && PINS.find(q => q.b.el === keep.el);
+        const v = q ? q.v0 + keep.f * q.len : lToV(keep.l);
+        if (Math.abs(v - window.scrollY) > 1) window.scrollTo({ top: v, behavior: 'instant' });
+      }
+      place();
+    }
+    addEventListener('scroll', place, { passive: true });
+    // in-page links: the browser would take the page's current offset for the target's; go where the target really is
+    document.addEventListener('click', e => {
+      const a = PINS.length && !e.defaultPrevented && e.target.closest && e.target.closest('a[href^="#"]');
+      const el = a && document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      if (!el) return;
+      e.preventDefault();
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      window.scrollTo({ top: lToV(el.getBoundingClientRect().top + scrollY - pad), behavior: reduced ? 'instant' : 'smooth' });
+      history.pushState(null, '', '#' + el.id);
+    });
     // walking in and out: horizontal, side-on (turned a quarter), at a waddling pace; px per second
     const WALK = () => 2.4 * sz, TURN = 0.4;
     const edgeX = x => (x < W / 2 ? -0.8 * sz : W + 0.8 * sz);              // just past the screen edge nearer x
     const standAt = b => (b.act && !b.m.played ? b.a : b.z);                 // where it stands now (page px)
+    const scrubbing = b => b.p != null && b.p > 0 && b.p < 1;               // a scrubbed act part way through
+    const playing = b => b.m.t0 != null || scrubbing(b);
     // walking in: at a waddling pace, but never more than 2.4 s however far it is (wide screens)
     const enterWalk = b => { const L = Math.abs(standAt(b).x - edgeX(standAt(b).x)); return Math.min(L / WALK(), 2.4); };
     // side-on walking covers ground fast for such short legs: longer steps, and a quick cartoon cadence, so the feet
@@ -766,11 +861,11 @@
         P.floorY = P.y;
         return { P, A };
       }
-      if (m.t0 != null) {                            // its act is playing
-        const g = b.act.geom(pageRect(b.el)); P = base(0, 0);
-        b.act.pose(Math.min(1, (t - m.t0) / b.act.dur), g, P, A, t); toScreenAll(P, A);
+      if (playing(b)) {                              // its act is playing (in time, or following the scroll)
+        const g = b.act.geom(actRect(b)); P = base(0, 0);
+        b.act.pose(scrubbing(b) ? b.p : Math.min(1, (t - m.t0) / b.act.dur), g, P, A, t); toScreenAll(P, A); if (b.flip) flipAll(P, A);
       } else if (b.act && m.played && b.act.rest) {  // resting in the act's end pose, with its props
-        P = base(0, 0); b.act.rest(b.g, P, A, t); toScreenAll(P, A);
+        P = base(0, 0); b.act.rest(b.g, P, A, t); toScreenAll(P, A); if (b.flip) flipAll(P, A);
       } else {
         const spot = b.act && !m.played ? b.a : b.z;
         P = base(spot.x, spot.y - scrollY); P.floorY = P.y; P.at = b;
@@ -782,7 +877,7 @@
 
     let rebuildT = 0;
     const ro = new ResizeObserver(() => { clearTimeout(rebuildT); rebuildT = setTimeout(build, 120); });
-    ro.observe(document.body);
+    ro.observe(document.body); if (o.page) ro.observe(o.page);
     addEventListener('resize', resize); addEventListener('load', build);
     resize();
 
@@ -847,6 +942,7 @@
       else I.yaw += (P.yawT * (o.turn / 90) * Math.PI / 2 * w - I.yaw) * Math.min(1, dt * 12);
       root.rotation.y = I.yaw;
       root.position.set(P.x, -P.y, P.z || 0);
+      root.scale.set(P.flip ? -px : px, px, px);      // a mirrored act (three.js flips the winding itself)
 
       // butter smear on the back
       smearG.visible = P.smear > 0.01;
@@ -861,7 +957,7 @@
         flyButter.position.set(fx2, -fy2, 60 * px);
         flyButter.rotation.set(0.2 + 0.35 * (P.fly.toSmear || 0), 0.35, P.fly.rot % (Math.PI * 2) * (1 - (P.fly.toSmear || 0)));
         const fl = P.fly.flat || 1;
-        flyButter.scale.set(px * P.fly.s * (2 - fl), px * P.fly.s * fl, px * P.fly.s * (2 - fl));
+        flyButter.scale.set((P.flip ? -px : px) * P.fly.s * (2 - fl), px * P.fly.s * fl, px * P.fly.s * (2 - fl));
       }
 
       // shadow on the floor (not while hiding behind something)
@@ -875,12 +971,12 @@
       toaster.visible = !!A.toaster;
       if (A.toaster) {
         const q = A.toaster;
-        toaster.position.set(q.x, -q.y, 0); toaster.scale.set(px / Math.sqrt(q.sy), px * q.sy, px);
+        toaster.position.set(q.x, -q.y, 0); toaster.scale.set((P.flip ? -px : px) / Math.sqrt(q.sy), px * q.sy, px);
         tAim.rotation.z = q.aim; lever.position.y = 1.35 - 0.75 * q.lever;
         slotMat.color.setRGB(lerp(0.165, 1, q.glow), lerp(0.118, 0.48, q.glow), lerp(0.094, 0.24, q.glow));
       }
       spat.visible = !!A.spat;
-      if (A.spat) { spat.position.set(A.spat.x, -A.spat.y, 30 * px); spat.rotation.set(0.2, 0, A.spat.rot); spat.scale.setScalar(A.spat.s || px * 1.5); }
+      if (A.spat) { spat.position.set(A.spat.x, -A.spat.y, 30 * px); spat.rotation.set(0.2, 0, A.spat.rot); const ss = A.spat.s || px * 1.5; spat.scale.set(P.flip ? -ss : ss, ss, ss); }
       puffs.forEach((m, k) => { const q = A.puffs[k]; m.visible = !!q && q.s > 0.01; if (m.visible) { m.position.set(q.x, -q.y, 80 * px); m.scale.setScalar(px * q.s); } });
       crumbs.forEach((m, k) => { const q = A.crumbs[k]; m.visible = !!q && q.s > 0.01; if (m.visible) { m.position.set(q.x, -q.y, 10 * px); m.scale.setScalar(px * q.s); } });
       zzz.forEach((m, k) => { const q = A.zzz[k]; m.visible = !!q && q.s > 0.01; if (m.visible) { m.position.set(q.x, -q.y, 90 * px); m.scale.setScalar(px * q.s * (1 + 0.2 * k)); m.rotation.z = 0.25 * Math.sin(t * 2 + k); } });
@@ -898,11 +994,17 @@
       const dt = Math.min(clock.getDelta(), 1 / 20), t = clock.elapsedTime;
       if (dt < 1e-4) return;
       if (!S.enabled) { shown.length = 0; S.hidden = true; showCanvas(false); return; }   // switched off
+      place();
       // the scrub (a spring on the scrollbar) only decides when you have settled at a spot
       if (reduced) { S.sc = scrollY; S.scV = 0; }
       else { const k = o.ease * o.ease, c = 2 * o.ease; S.scV += (k * (scrollY - S.sc) - c * S.scV) * dt; S.sc += S.scV * dt; }
       if (Math.abs(scrollY - S.sc) < 0.5 && Math.abs(S.scV) < 2) { S.sc = scrollY; S.scV = 0; }
       const settled = Math.abs(S.sc - scrollY) < H * 0.3;
+      // and a spring on the real scroll moves the pinned acts along, smoothly however the scroll comes in
+      const v = window.scrollY;
+      if (reduced) { S.vs = v; S.vV = 0; }
+      else { const k = o.ease * o.ease, c = 2 * o.ease; S.vV += (k * (v - S.vs) - c * S.vV) * dt; S.vs += S.vV * dt; }
+      if (Math.abs(v - S.vs) < 0.5 && Math.abs(S.vV) < 2) { S.vs = v; S.vV = 0; }
 
       // spots: reach, walk in, play, finish, walk out
       const exiting = TL.beats.some(b => b.m.exiting != null);
@@ -914,7 +1016,10 @@
         if (b.enter && !m.entered && m.entering == null && !exiting && scrollY >= b.s0 - H * 0.25 && scrollY <= b.s0 + H * 0.6) m.entering = t;
         if (m.entering != null && t - m.entering >= enterDur(b)) { m.entering = null; m.entered = true; }
         const here = !b.enter || m.entered;
-        if (here && b.act && !m.played && m.t0 == null && settled && near && !(b.index === 0 && o.override)) m.t0 = t;
+        if (b.sa != null) {                          // pinned: how far the (smoothed) scroll is through its pin
+          b.p = Math.max(0, Math.min(1, (S.vs - b.sa) / (b.sb - b.sa))); m.played = b.p >= 1; m.t0 = null;
+        }
+        if (here && b.act && b.sa == null && !m.played && m.t0 == null && settled && near && !(b.index === 0 && o.override)) m.t0 = t;
         // walks out once you have scrolled on past it (and its act is done)
         if (b.exit && here && !m.exited && m.exiting == null && m.t0 == null && (!b.act || m.played) && scrollY > b.s0 + H * 0.3) m.exiting = t;
         if (m.exiting != null && t - m.exiting >= exitDur(b)) { m.exiting = null; m.exited = true; }
@@ -931,7 +1036,7 @@
       const list = [];
       TL.beats.forEach(b => {
         const top = Math.min(b.a.y, b.z.y) - scrollY, bottom = Math.max(b.a.y, b.z.y) - scrollY;
-        if (b.m.t0 == null && (bottom < -sz * 1.5 || top > H + sz * 2.5)) return;
+        if (!playing(b) && (bottom < -sz * 1.5 || top > H + sz * 2.5)) return;
         const SP = spotPose(b, t); if (!SP) return;
         let { P, A } = SP, O = null;
         if (b.index === 0 && o.override) {          // the first spot can be taken over (the entrance)
@@ -966,7 +1071,10 @@
       const m = b.m;
       if (overridden && o.overrideBounds) return unionR(idleBox(b.z), o.overrideBounds());
       if (m.entering != null || m.exiting != null) { const p = m.exiting != null ? b.z : standAt(b); return { x: 0, y: p.y - 1.75 * sz, w: W, h: 2.15 * sz }; }
-      if (b.act && (m.t0 != null || (m.played && b.act.rest))) return unionR(b.act.bounds(b.act.geom(pageRect(b.el))), idleBox(standAt(b)));
+      if (b.act && (playing(b) || (m.played && b.act.rest))) {
+        const R = b.act.bounds(b.act.geom(actRect(b)));
+        return unionR(b.flip ? flipBox(R) : R, idleBox(standAt(b)));
+      }
       return idleBox(standAt(b));
     }
     // an override's pose on the rig's terms
@@ -1021,9 +1129,11 @@
       _shown: () => shown.filter(q => !q.P.hidden).map(q => ({ spot: q.b.index, x: Math.round(q.P.x), y: Math.round(q.P.y) })),   // for debugging: the ToaSts on screen
       _trace: () => shown.map(q => ({ spot: q.b.index, x: q.P.x, y: q.P.y, roll: q.P.roll || 0, hidden: !!q.P.hidden, toaster: q.A.toaster ? { x: q.A.toaster.x, y: q.A.toaster.y, sy: q.A.toaster.sy } : null })),
       sleep(on) { S.forceSleepy = !!on; },
-      enable(on) { S.enabled = !!on; },                 // switch every ToaSt off (and back on); they keep where they were
+      enable(on) { if (S.enabled !== !!on) { S.enabled = !!on; build(); } },   // switch every ToaSt (and its pins) off, and back on
+      scrollTop: () => scrollY,                         // the scroll in layout px (window.scrollY less the pins scrolled through)
+      toScroll: l => lToV(l),                           // layout px -> the window.scrollY that shows it (pins counted in)
       get enabled() { return S.enabled; },
-      rebuild: build,                                   // call after you change the page layout yourself
+      rebuild: keep => build(keep),                     // call after you change the page layout yourself (false: and the scroll with it)
       set(key, value) { o[key] = value; if (key === 'size') resize(); },
       acts: Object.keys(ACTS),
       destroy() { running = false; ro.disconnect(); removeEventListener('pointerdown', onPointer); removeEventListener('resize', resize); renderer.dispose(); layer.remove(); },

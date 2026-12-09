@@ -7,6 +7,22 @@
   <meta name="description"
         content="ToaSt (Touch as a State): a trained tactile interpreter maps each tactile image into a compact physical state that a VLM agent can read as text and that its code can use directly.">
   <meta name="keywords" content="ToaSt, tactile sensing, GelSight, VLM agents, Code-as-Policies, robot manipulation">
+
+  <!-- Google Scholar / Zotero -->
+  <meta name="citation_title" content="ToaSt: Touch as a State for Agentic Robot Manipulation">
+  <meta name="citation_author" content="Youm, Jaewon">
+  <meta name="citation_author" content="Lee, Jimin">
+  <meta name="citation_author" content="Shin, Jinwoo">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2612.10533">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.10533">
+
+  <!-- Link previews (Slack, X, KakaoTalk, ...) -->
+  <!-- TODO once live: add og:url and og:image / twitter:image with absolute URLs, e.g. <site>/static/images/overview.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ToaSt: Touch as a State for Agentic Robot Manipulation">
+  <meta property="og:description" content="A trained tactile interpreter turns each tactile image into a compact physical state that a VLM agent can read as text and its code can use directly.">
+  <meta name="twitter:card" content="summary_large_image">
   <script>
     // Apply the saved theme before first paint; warm paper (light) by default.
     (function () {
@@ -55,18 +71,17 @@
   <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
 </button>
 
+<!-- All of the page's content: static/js/toast-buddy.js holds it still while an act plays (see its pins). -->
+<div class="page" id="page">
+
 <!-- Intro: the hero stays pinned while the giant wordmark shrinks into place (static/js/page.js, initIntro). -->
 <div class="intro">
 <header class="hero">
   <div class="container">
     <div class="wordmark" id="wordmark" aria-label="ToaSt"><span class="wm-layer wm-shadow" aria-hidden="true"><span class="wm-to">To</span><span class="wm-a">a</span><span class="wm-st">St</span></span><span class="wm-layer wm-ink" aria-hidden="true"><span class="wm-to">To</span><span class="wm-a">a</span><span class="wm-st">St</span></span><span class="wm-layer wm-paper" aria-hidden="true"><span class="wm-to">To</span><span class="wm-a">a</span><span class="wm-st">St</span></span><span class="wm-to">To</span><span class="wm-a">a</span><span class="wm-st">St</span></div>
-    <div class="acronym">
-      <i class="dot l"></i>
-      <span><b class="k1">To</b>uch <b class="k2">a</b>s a <b class="k3">St</b>ate</span>
-      <i class="dot r"></i>
-    </div>
+    <div class="title-squiggle" aria-hidden="true"></div>
 
-    <h1 class="paper-title" data-toast="left" data-toast-point><span class="sc toast-name">ToaSt</span>: <span class="hl">Touch as a State</span><br>for Agentic Robot Manipulation<span class="poke-me" aria-hidden="true"><span class="pm-text">poke me!</span><svg viewBox="0 0 60 40"><path d="M3 12 C 18 2, 38 6, 52 24"/><path d="M41 23 L 53 25 L 51 13"/></svg></span></h1>
+    <h1 class="paper-title" data-toast="left" data-toast-point><span class="hl">Touch as a State</span><br>for Agentic Robot Manipulation<span class="poke-me" aria-hidden="true"><span class="pm-text">poke me!</span><svg viewBox="0 0 60 40"><path d="M3 12 C 18 2, 38 6, 52 24"/><path d="M41 23 L 53 25 L 51 13"/></svg></span></h1>
 
     <div class="authors">
       <span class="author">Jaewon Youm<sup>1,2</sup></span>,
@@ -75,11 +90,11 @@
     </div>
     <div class="affils"><span><sup>1</sup>KAIST</span><span><sup>2</sup>Physics Sim Lab</span></div>
 
-    <!-- TODO: point arXiv at https://arxiv.org/abs/XXXX.XXXXX and remove is-disabled; same for Code. -->
+    <!-- TODO: link Code and remove is-disabled once the repo is public. -->
     <div class="links">
-      <a class="btn is-disabled" aria-disabled="true">
+      <a class="btn" href="https://arxiv.org/abs/2612.10533" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>
-        arXiv (soon)
+        arXiv
       </a>
       <a class="btn is-disabled" aria-disabled="true">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -300,7 +315,7 @@
     <p class="section-sub">A trained tactile interpreter turns each tactile image into a few physical values that the VLM
       reads as text and its code can branch on</p>
     <!-- where ToaSt is fired across the page, over the heading above (takes no space) -->
-    <div class="toast-anchor" data-toast="left" data-toast-act="cannon" aria-hidden="true"></div>
+    <div class="toast-anchor" data-toast="right" data-toast-act="cannon" data-toast-flip aria-hidden="true"></div>
 
     <figure class="paper-figure method-figure" data-toast-narrow-only="top">
       <img src="./static/images/method.png" width="2373" height="766" loading="lazy"
@@ -401,27 +416,37 @@ t0 = <span class="r">robo</span>.touch(<span class="s">"eef"</span>)  <span clas
 <section class="section" id="bibtex">
   <div class="container">
     <h2 class="section-title"><span class="toast-heading" data-toast="right" data-toast-act="crawl" data-toast-narrow>Cite us!</span></h2>
-    <!-- TODO: title and eprint from arXiv; drop the todo class once filled. -->
-    <div class="bibtex todo"><pre>@article{youm2026toast,
+    <div class="bibtex">
+      <div class="code-head">
+        <span class="code-lang">BibTeX</span>
+        <button class="copy-btn" type="button" data-copy="#bibtex-src" aria-label="Copy BibTeX to clipboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-src">@misc{youm2026toasttouchstateagentic,
   title={ToaSt: Touch as a State for Agentic Robot Manipulation},
-  author={Youm, Jaewon and Lee, Jimin and Shin, Jinwoo},
-  journal={arXiv preprint arXiv:XXXX.XXXXX},
-  year={2026}
-}</pre></div>
+  author={Jaewon Youm and Jimin Lee and Jinwoo Shin},
+  year={2026},
+  eprint={2612.10533},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.10533},
+}</pre>
+    </div>
   </div>
 </section>
 
 
 <footer class="footer">
   <div class="container">
-    This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project
-    Page Template</a>, which was adopted from the <a href="https://nerfies.github.io">Nerfies</a> project page; its layout
-    follows <a href="https://dagroup-pku.github.io/PyRUA-Lean/">PyRUA-Lean</a>. It is licensed under a
-    <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0
-    International License</a>.<br>
+    This page is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+    Attribution-ShareAlike 4.0 International License</a>.<br>
     KAIST
   </div>
 </footer>
+
+</div>
 
 </body>
 </html>

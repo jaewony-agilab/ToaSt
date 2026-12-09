@@ -70,7 +70,7 @@
 
   // One small-multiple panel: three agent groups x three condition columns, for one benchmark.
   function drawPanel(container, bench, metric) {
-    var W = 440, H = 250, m = { t: 22, r: 8, b: 46, l: 40 };
+    var W = 440, H = 256, m = { t: 24, r: 8, b: 52, l: 42 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b;
     var yMax = metric === 'sr' ? 100 : 3.0;
     var ticks = metric === 'sr' ? [0, 25, 50, 75, 100] : [0, 1, 2, 3];
@@ -117,9 +117,9 @@
           container.classList.remove('is-hovering'); bar.classList.remove('is-hot'); hideTip();
         });
       });
-      var gl = el('text', { class: 'group-label', x: m.l + gi * groupW + groupW / 2, y: H - m.b + 20, 'text-anchor': 'middle' }, svg);
+      var gl = el('text', { class: 'group-label', x: m.l + gi * groupW + groupW / 2, y: H - m.b + 22, 'text-anchor': 'middle' }, svg);
       gl.textContent = agent.label;
-      var gs = el('text', { class: 'bench-label', x: m.l + gi * groupW + groupW / 2, y: H - m.b + 35, 'text-anchor': 'middle' }, svg);
+      var gs = el('text', { class: 'bench-label', x: m.l + gi * groupW + groupW / 2, y: H - m.b + 40, 'text-anchor': 'middle' }, svg);
       gs.textContent = agent.sub;
     });
     el('line', { class: 'baseline', x1: m.l, x2: W - m.r, y1: y(0), y2: y(0) }, svg);
@@ -235,7 +235,7 @@
   // INTRO.zoom px of scrolling, during which the wordmark shrinks into its place and the rest of the hero fades in.
   // When the zoom is done, ToaSt makes its entrance (see entrance()), in real time.
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var INTRO = { zoom: 0, wrap: null, hero: null, word: null, nat: null, k0: 1, fs: 16, layout: null };
+  var INTRO = { zoom: 0, wrap: null, hero: null, word: null, nat: null, k0: 1, fs: 16, layout: null, gone: false };
   var clamp01 = function (x) { return Math.max(0, Math.min(1, x)); };
   var smoothstep = function (a, b, x) { var t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   var easeInOut = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -247,7 +247,7 @@
     var root = document.documentElement, frame = 0;
 
     function layout() {
-      INTRO.zoom = REDUCED ? 0 : Math.round(window.innerHeight * 0.9);
+      INTRO.zoom = REDUCED || INTRO.gone ? 0 : Math.round(window.innerHeight * 0.9);
       INTRO.fs = parseFloat(getComputedStyle(INTRO.word).fontSize) || 16;
       wrap.style.height = (INTRO.hero.offsetHeight + INTRO.zoom) + 'px';
       INTRO.word.style.transform = '';                       // measure the wordmark where it rests
@@ -277,6 +277,52 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     window.addEventListener('load', layout);
     layout();
+  }
+
+  // Once you are past the zoom (and the entrance has played or been skipped), the zoom is over for this visit: its
+  // scroll distance comes out of the page and the scroll moves up by as much in the same moment, so nothing on screen
+  // moves, but the top of the page is now the title rather than the full-screen wordmark.
+  function retireIntro() {
+    if (INTRO.gone || !INTRO.zoom || !INTRO.wrap || LOCK.on) return;
+    if (ENTRANCE.enabled && !ENTRANCE.done) return;
+    if (window.scrollY < INTRO.zoom - 1) return;
+    var y = window.scrollY - INTRO.zoom, root = document.documentElement, anchor = root.style.overflowAnchor;
+    root.style.overflowAnchor = 'none';                     // the browser must not shift the scroll on its own
+    INTRO.gone = true;
+    INTRO.layout();
+    window.scrollTo({ top: y, behavior: 'instant' });
+    if (window.toastBuddy) window.toastBuddy.rebuild(false);   // the page moved up under it: start from here
+    root.style.overflowAnchor = anchor;
+  }
+  function retireSoon() { setTimeout(retireIntro, 0); }
+
+  // A reload (or back/forward) brings you back where you were, past the intro. The browser can't do that itself: its
+  // saved scroll counts the zoom's distance only if the zoom was still there when you left. So the place is kept in
+  // the content's own terms (layout px, measured as if the zoom were gone) and put back here.
+  var PLACE_KEY = 'toast-place:' + location.pathname;
+  function initRestore() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('pagehide', function () {
+      var b = window.toastBuddy, l = (b ? b.scrollTop() : window.scrollY) - (INTRO.gone ? 0 : INTRO.zoom);
+      try { if (l > 0) sessionStorage.setItem(PLACE_KEY, String(Math.round(l))); else sessionStorage.removeItem(PLACE_KEY); } catch (e) {}
+    });
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], l = 0;
+    try { l = parseFloat(sessionStorage.getItem(PLACE_KEY)) || 0; sessionStorage.removeItem(PLACE_KEY); } catch (e) {}
+    if (!(l > 0) || !nav || (nav.type !== 'reload' && nav.type !== 'back_forward')) return;
+    ENTRANCE.done = true;
+    if (INTRO.wrap) { INTRO.gone = true; INTRO.layout(); }
+    if (window.toastBuddy) window.toastBuddy.rebuild(false);
+    // Put it back now, and again once the page has loaded (the browser may still move it to the top as it finishes
+    // loading), unless you have started scrolling yourself by then.
+    var moved = false, mark = function () { moved = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (k) { window.addEventListener(k, mark, { once: true, passive: true }); });
+    function put() {
+      var b = window.toastBuddy, v = b ? b.toScroll(l) : l;
+      if (!moved && Math.abs(window.scrollY - v) > 1) window.scrollTo({ top: v, behavior: 'instant' });
+    }
+    put();
+    var later = function () { requestAnimationFrame(put); setTimeout(put, 300); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
   }
 
   // ---------------------------------------------------------------- mascot
@@ -331,7 +377,7 @@
     }
   }
   function unlockScroll() { LOCK.on = false; clearTimeout(LOCK.timer); if (LOCK.note) LOCK.note.classList.remove('is-on'); }
-  function skipEntrance() { ENTRANCE.done = true; unlockScroll(); }
+  function skipEntrance() { ENTRANCE.done = true; unlockScroll(); retireSoon(); }
   function initScrollLock() {
     var note = document.createElement('button');
     note.type = 'button'; note.className = 'skip-note';
@@ -354,6 +400,7 @@
       // the zoom has just finished: hold here for the entrance (unless you came in further down)
       else if (!LOCK.on && ENTRANCE.enabled && !ENTRANCE.done && INTRO.zoom &&
                window.scrollY >= INTRO.zoom && window.scrollY <= INTRO.zoom + window.innerHeight * 0.6) lockScroll(INTRO.zoom);
+      else retireIntro();
     }, { passive: true });
     document.addEventListener('click', function (e) {
       if (LOCK.on && e.target.closest && e.target.closest('a[href^="#"]')) skipEntrance();   // let the link take you there
@@ -380,7 +427,7 @@
       if (ENTRANCE.t0 == null) {
         // came in further down (a reload mid-page, a jump to a section): no entrance. The real scroll, not the
         // smoothed one, which passes through here on its way down after a jump.
-        if (window.scrollY > INTRO.zoom + window.innerHeight * 0.6) { ENTRANCE.done = true; return null; }
+        if (window.scrollY > INTRO.zoom + window.innerHeight * 0.6) { ENTRANCE.done = true; retireSoon(); return null; }
         ENTRANCE.t0 = ctx.t; ENTRANCE.k = 0;
         lockScroll(INTRO.zoom);
       }
@@ -417,7 +464,7 @@
         return { x: lerp(exitX, end.x, e2), y: lerp(up, end.y, e2), w: gait(u2), dist: len1 + e2 * len2,
                  tx: end.x - exitX, ty: end.y - up, face: blink };
       }
-      ENTRANCE.done = true;
+      ENTRANCE.done = true; retireSoon();
       unlockScroll();
       return null;
     };
@@ -447,7 +494,7 @@
 
     // Stations inside the pinned hero: measure them where they are once the pin lets go.
     function rectOf(el) {
-      var r = el.getBoundingClientRect(), top = r.top + window.scrollY;
+      var r = el.getBoundingClientRect(), top = r.top + (buddy ? buddy.scrollTop() : window.scrollY);
       if (INTRO.hero && INTRO.hero.contains(el)) {
         var h = INTRO.hero.getBoundingClientRect();
         top = r.top - h.top + (INTRO.wrap.offsetTop + INTRO.wrap.offsetHeight - INTRO.hero.offsetHeight);
@@ -479,12 +526,18 @@
         stride: 0.4,
         cadence: 3.2,
         ease: 6,
+        // while an act plays the page holds still, and scrolling plays it (forward, or back); 0.35 screen heights of
+        // scroll per second of act
+        page: document.getElementById('page'),
+        container: document.getElementById('page'),
+        pin: 0.35,
+        limbs: function () { return getComputedStyle(document.documentElement).getPropertyValue('--buddy-limbs'); },
         rectOf: rectOf,
         start: function () { return INTRO.zoom; },
         override: override,
         // the entrance moves around the wordmark and down to the title (page px), so the canvas covers that
         overrideBounds: function () {
-          var R = INTRO.word.getBoundingClientRect(), z = buddy.size(), y = window.scrollY;
+          var R = INTRO.word.getBoundingClientRect(), z = buddy.size(), y = buddy.scrollTop();
           return { x: R.left - 1.5 * z, y: R.top + y - 1.4 * z, w: R.width + 2.3 * z, h: R.height + 1.6 * z };
         },
         onPoke: function () {
@@ -506,7 +559,7 @@
     // the entrance (and the hold that goes with it) only with the mascot, without reduced motion, from the top
     if (!REDUCED) {
       ENTRANCE.enabled = true;
-      if (window.scrollY > INTRO.zoom + window.innerHeight * 0.6) ENTRANCE.done = true;   // reloaded further down
+      if (window.scrollY > INTRO.zoom + window.innerHeight * 0.6) { ENTRANCE.done = true; retireSoon(); }   // reloaded further down
       initScrollLock();
     }
     initBuddyToggle(buddy);
@@ -525,7 +578,7 @@
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       var label = on ? 'Hide the ToaSt buddy' : 'Show the ToaSt buddy';
       btn.setAttribute('aria-label', label); btn.setAttribute('title', label);
-      if (!on) { ENTRANCE.done = true; unlockScroll(); root.classList.remove('buddy-behind'); }
+      if (!on) { ENTRANCE.done = true; unlockScroll(); root.classList.remove('buddy-behind'); retireSoon(); }
       if (save) { try { localStorage.setItem('toast-buddy', on ? 'on' : 'off'); } catch (e) {} }
     }
     var saved = null;
@@ -554,12 +607,53 @@
     label();
   }
 
+  // ------------------------------------------------------------------ copy
+  // Buttons with data-copy="<selector>" copy that element's text. The Clipboard API needs https or localhost;
+  // elsewhere (e.g. opened as a file) fall back to a hidden textarea.
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject();
+    });
+  }
+  function initCopy() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+      var src = document.querySelector(btn.getAttribute('data-copy'));
+      var label = btn.querySelector('.copy-label');
+      if (!src || !label) return;
+      var timer;
+      btn.addEventListener('click', function () {
+        copyText(src.textContent).then(function () {
+          label.textContent = 'Copied!';
+          btn.classList.add('is-copied');
+        }, function () {
+          label.textContent = 'Press Ctrl/⌘+C';
+          var r = document.createRange(); r.selectNodeContents(src);
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        });
+        clearTimeout(timer);
+        timer = setTimeout(function () { label.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 1800);
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initTheme();
     drawCharts();
     initEpisodes();
     initNav();
+    initCopy();
     initIntro();
     initBuddy();
+    initRestore();
   });
 })();
