@@ -308,7 +308,12 @@
     });
     var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], l = 0;
     try { l = parseFloat(sessionStorage.getItem(PLACE_KEY)) || 0; sessionStorage.removeItem(PLACE_KEY); } catch (e) {}
-    if (!(l > 0) || !nav || (nav.type !== 'reload' && nav.type !== 'back_forward')) return;
+    var restore = l > 0 && nav && (nav.type === 'reload' || nav.type === 'back_forward');
+    // A link to a section (…/ToaSt/#bibtex) skips the intro the same way and goes to that section. The browser's own
+    // jump can't: the intro and the pins change the page's height after it has made it.
+    var target = null;
+    try { target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (!restore && !target) return;
     ENTRANCE.done = true;
     if (INTRO.wrap) { INTRO.gone = true; INTRO.layout(); }
     if (window.toastBuddy) window.toastBuddy.rebuild(false);
@@ -317,7 +322,12 @@
     var moved = false, mark = function () { moved = true; };
     ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (k) { window.addEventListener(k, mark, { once: true, passive: true }); });
     function put() {
-      var b = window.toastBuddy, v = b ? b.toScroll(l) : l;
+      var b = window.toastBuddy;
+      if (!restore) {                                         // the target's place, in layout px
+        var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        l = target.getBoundingClientRect().top + (b ? b.scrollTop() : window.scrollY) - pad;
+      }
+      var v = b ? b.toScroll(l) : l;
       if (!moved && Math.abs(window.scrollY - v) > 1) window.scrollTo({ top: v, behavior: 'instant' });
     }
     put();

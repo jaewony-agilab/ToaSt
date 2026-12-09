@@ -171,8 +171,11 @@
     </div>
 
     <figure class="paper-figure">
-      <img src="./static/images/overview.png" width="2362" height="1347" loading="lazy"
+      <a class="fig-zoom" href="./static/images/overview.png" target="_blank" rel="noopener" title="Open the full-size figure">
+        <img src="./static/images/overview.png" width="2362" height="1347" loading="lazy"
            alt="Figure 1. (a) Previous approaches pass raw tactile images to the VLM agent; ToaSt passes them through an interpreter that outputs a compact tactile state. (b) Success rate against cost per episode for PyRUA-Lean with Astra and Fable and TacTalent with Astra. (c) Per-task success rate of PyRUA-Lean with Fable 5.2 on all 16 tasks.">
+        <span class="zoom-hint">tap to enlarge</span>
+      </a>
       <figcaption><b>Touch as a state.</b> (a) Previous approaches place raw tactile images in the agent's input at every
         query, whereas <span class="sc toast-name">ToaSt</span> converts each tactile image into a compact physical state with a tactile interpreter.
         (b) Success rate against cost across UniVTAC and OpenViTac: <span class="sc toast-name">ToaSt</span> reaches the highest success rate and the
@@ -190,7 +193,7 @@
     <p class="section-sub">Success rate and cost per episode of two agent frameworks on 7 UniVTAC and 9 OpenViTac tasks,
       given vision only, raw tactile images, or the <span class="sc toast-name">ToaSt</span> tactile state. Hover any bar for its numbers.</p>
 
-    <div class="figure-frame" data-toast="right" data-toast-act="fall" data-toast-narrow>
+    <div class="figure-frame" data-toast="right" data-toast-act="fall">
       <div class="frame-title">Touch as a state: more success, less cost</div>
       <span class="scribble note-hover" aria-hidden="true">hover a bar &darr;</span>
 
@@ -322,9 +325,12 @@
     <!-- where ToaSt is fired across the page, over the heading above (takes no space) -->
     <div class="toast-anchor" data-toast="right" data-toast-act="cannon" data-toast-flip aria-hidden="true"></div>
 
-    <figure class="paper-figure method-figure" data-toast-narrow-only="top">
-      <img src="./static/images/method.png" width="2373" height="766" loading="lazy"
+    <figure class="paper-figure method-figure">
+      <a class="fig-zoom" href="./static/images/method.png" target="_blank" rel="noopener" title="Open the full-size figure">
+        <img src="./static/images/method.png" width="2373" height="766" loading="lazy"
            alt="Figure 3. Left: in a direct-action agent, the tactile interpreter runs at every decision point and its tactile state replaces tactile images in the observation and the few-shot demos. Right: in a Code-as-Policies agent, it runs at every control step behind robot primitives such as touch() and move_delta(until=...), called from the agent's Python code.">
+        <span class="zoom-hint">tap to enlarge</span>
+      </a>
       <figcaption><b><span class="sc toast-name">ToaSt</span> presents tactile sensing to agents as a compact physical state.</b> Left: in a
         direct-action agent, the state replaces tactile images in both observations and the few-shot demonstrations.
         Right: in a CaP agent, the agent reads the state through <code>robo.touch()</code>, and motion primitives such as
@@ -361,7 +367,7 @@
       </table>
     </div>
 
-    <div class="plug-cards" data-toast="right" data-toast-act="spatula" data-toast-narrow>
+    <div class="plug-cards" data-toast="right" data-toast-act="spatula">
       <div class="plug-card">
         <h4>Code-as-Policies agent: PyRUA-Lean</h4>
         <p>The perception primitive <code>robo.touch()</code> returns the tactile state, free of simulation time and motion
@@ -399,7 +405,7 @@ t0 = <span class="r">robo</span>.touch(<span class="s">"eef"</span>)  <span clas
     <div id="episode-viewer">
       <div class="task-picker"></div>
       <div class="seed-row"><span class="lbl">Episode</span><span class="seeds"></span></div>
-      <div class="compare" data-toast-narrow-only="top">
+      <div class="compare">
         <div class="pane">
           <div class="pane-head"><span class="who">Vision only</span><span class="outcome fail">Failed</span></div>
           <video class="video-fail" controls muted loop playsinline preload="metadata"></video>
