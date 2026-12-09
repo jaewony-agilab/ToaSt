@@ -490,9 +490,17 @@
     };
   }
 
+  // No mascot on phones: a narrow window, or a touch screen whose short side is phone-sized (so not in landscape
+  // either). The page is the same without it: no entrance, no holds, no "poke me!".
+  function isPhone() {
+    var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    return document.documentElement.clientWidth < PHONE || (coarse && Math.min(screen.width, screen.height) < PHONE);
+  }
+
   function initBuddy() {
-    if (!window.ToastBuddy || !window.THREE) return;
     var root = document.documentElement;
+    if (isPhone()) { root.classList.add('no-buddy'); return; }
+    if (!window.ToastBuddy || !window.THREE) return;
     // every element that can be a station, with the side it was written with (data-toast-wide). Some are stations
     // only on phones (data-toast-narrow-only), where the page is long enough to want them.
     var stations = Array.prototype.slice.call(document.querySelectorAll('[data-toast], [data-toast-narrow-only]'));
