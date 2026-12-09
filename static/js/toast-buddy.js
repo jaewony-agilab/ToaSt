@@ -425,8 +425,13 @@
     const newBuddy = () => ({ gait: 0, poke: 0, sqV: 0, sqA: 0, blinkAt: 1 + Math.random() * 3, blinkUntil: 0, melt: 0, yaw: 0 });
     let W = 1, H = 1, px = 1, sz = 1;                  // screen width and height
     const LH = LEG + 0.02, MID = 1.1;               // pivot height above the feet, body centre above the pivot (model units)
+    // On phones the address bar slides away and back as you scroll, changing innerHeight by a bar's height, many times
+    // a second. Rebuilding for that would move the spots and the pins (and the scroll) under your thumb, so a change
+    // of height alone, by less than a bar or two, is ignored: only a new width or a real change of height counts.
     function resize() {
-      W = document.documentElement.clientWidth; H = innerHeight;
+      const w = document.documentElement.clientWidth, h = innerHeight;
+      if (built && w === W && Math.abs(h - H) < 160) return;
+      W = w; H = h;
       S.R = null; fitCanvas({ x: 0, y: scrollY, w: W, h: H }); aimCamera();
       sz = typeof o.size === 'function' ? o.size(W) : (W < 600 ? o.size * 0.75 : o.size);
       px = sz / MODEL_H; root.scale.setScalar(px);

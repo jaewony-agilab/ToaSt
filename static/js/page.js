@@ -240,6 +240,16 @@
   var smoothstep = function (a, b, x) { var t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   var easeInOut = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
 
+  // The window height for layout: on phones innerHeight changes by the address bar's height as it slides away and back
+  // while you scroll. Laying out again for that moves the page under your thumb, so the height only changes with the
+  // width (a rotation, a resized window) or by more than a bar or two.
+  var VIEW = { w: 0, h: 0 };
+  function viewH() {
+    var w = document.documentElement.clientWidth, h = window.innerHeight;
+    if (w !== VIEW.w || Math.abs(h - VIEW.h) >= 160) { VIEW.w = w; VIEW.h = h; }
+    return VIEW.h;
+  }
+
   function initIntro() {
     var wrap = document.querySelector('.intro');
     if (!wrap) return;
@@ -247,13 +257,13 @@
     var root = document.documentElement, frame = 0;
 
     function layout() {
-      INTRO.zoom = REDUCED || INTRO.gone ? 0 : Math.round(window.innerHeight * 0.9);
+      INTRO.zoom = REDUCED || INTRO.gone ? 0 : Math.round(viewH() * 0.9);
       INTRO.fs = parseFloat(getComputedStyle(INTRO.word).fontSize) || 16;
       wrap.style.height = (INTRO.hero.offsetHeight + INTRO.zoom) + 'px';
       INTRO.word.style.transform = '';                       // measure the wordmark where it rests
       var hr = INTRO.hero.getBoundingClientRect(), wr = INTRO.word.getBoundingClientRect();
       INTRO.nat = { cx: wr.left + wr.width / 2 - hr.left, cy: wr.top + wr.height / 2 - hr.top };
-      INTRO.k0 = Math.min(window.innerWidth * 0.9 / wr.width, window.innerHeight * 0.72 / wr.height);
+      INTRO.k0 = Math.min(window.innerWidth * 0.9 / wr.width, viewH() * 0.72 / wr.height);
       update();
     }
     function update() {
